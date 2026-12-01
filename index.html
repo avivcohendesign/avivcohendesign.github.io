@@ -10,8 +10,8 @@
 <meta property="og:image" content="aviv-photo.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=Familjen+Grotesk:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,500&family=Anton&family=Instrument+Serif:ital@0;1&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -156,7 +156,7 @@
   #whatido{--bg:#F2C6DA;--ink:#1D4A36;--ink-soft:#F1F1EF;--ink-faint:#F1F1EF;--line:rgba(30,74,54,.3);
     background:var(--bg);
     position:relative;color:var(--ink);overflow:hidden}
-  .wid-inner{position:relative;max-width:var(--maxw);margin:0 auto;padding:6rem 1.5vw 7rem;border-top:1px solid var(--ink)}
+  .wid-inner{position:relative;max-width:var(--maxw);margin:0 auto;padding:6rem 1.5vw 7rem}
   .wid-kicker{font-family:var(--body);font-size:1rem;color:var(--ink);display:block;margin-bottom:2.2rem}
   .wid-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
   .wid-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;
@@ -746,7 +746,17 @@
     transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
   .top-nav a:hover::after,.top-nav a.active::after{transform:scaleX(1)}
   body.project-open .top-nav{opacity:0;pointer-events:none}
-  @media(max-width:880px){.top-nav{display:none}}
+  /* phone: the same links become a full-width bar - links spread edge to edge, a hairline under them,
+     thicker underline on the current section */
+  @media(max-width:880px){
+    .top-nav{left:0;right:0;top:0;transform:none;gap:0;justify-content:space-between;
+      padding:calc(env(safe-area-inset-top, 0px) + .8rem) 1.4rem .7rem;
+      background:var(--nav-bg,rgba(29,74,54,.92));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+      border-bottom:1px solid color-mix(in srgb, currentColor 35%, transparent)}
+    .top-nav a{font-size:.8rem;letter-spacing:.06em;padding:.45rem 0}
+    .top-nav a::after{height:3px;bottom:-.1rem}
+    .top-social{display:none}
+  }
   /* name mark pinned top-left, clicking it scrolls back to the hero */
   .site-name{position:fixed;top:.9rem;left:1.6rem;z-index:1001;
     font-family:var(--serif);font-style:italic;font-size:1.3rem;color:#F2C6DA;
@@ -872,7 +882,6 @@
     <!-- WHAT I DO -->
     <section class="section" id="whatido">
       <div class="wid-inner">
-        <span class="wid-kicker">What I do</span>
         <div id="widList"></div>
       </div>
     </section>
@@ -2031,6 +2040,11 @@ updateScrollProgress();
     cur = idx;
     links.forEach((a,i)=>a.classList.toggle('active', i === idx));
     const ink = getComputedStyle(secs[idx]).getPropertyValue('--ink').trim();
+    const bgc = getComputedStyle(secs[idx]).getPropertyValue('--bg').trim();
+    if(/^#[0-9a-f]{6}$/i.test(bgc)){
+      const n = parseInt(bgc.slice(1), 16);
+      nav.style.setProperty('--nav-bg', `rgba(${n>>16},${(n>>8)&255},${n&255},.9)`);
+    }
     if(ink){ nav.style.color = ink; nav.style.setProperty('--nav-line', ink.toLowerCase() === '#1d4a36' ? '#1D4A36' : '#F2C6DA'); }
   }
   addEventListener('scroll', spy, {passive:true});
