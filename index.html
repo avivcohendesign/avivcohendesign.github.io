@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=Familjen+Grotesk:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,500&family=Anton&family=Instrument+Serif:ital@0;1&family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=Familjen+Grotesk:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,500&family=Anton&family=Instrument+Serif:ital@0;1&family=Public+Sans:wght@300;400;500;600;700&family=REM:wght@400;500&display=swap" rel="stylesheet">
 <style>
   @font-face{
     font-family:'Coffee Tea Demo';
@@ -55,6 +55,18 @@
   .lenis.lenis-stopped{overflow:hidden}
   .work-title{display:inline-block;will-change:transform}
 
+  /* custom cursor: a small dot that grows into a labelled circle over things you can open or drag */
+  body.has-cursor, body.has-cursor *{cursor:none !important}
+  .site-cursor{position:fixed;left:0;top:0;z-index:100000;pointer-events:none;width:14px;height:14px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;background:var(--cur-bg,#F2C6DA);color:var(--cur-fg,#1D4A36);
+    font-family:var(--body);font-weight:500;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;
+    opacity:0;transform:translate(-50%,-50%);transition:width .3s var(--ease),height .3s var(--ease),opacity .25s,background .25s,color .25s}
+  .site-cursor.show{opacity:1}
+  .site-cursor.big{width:78px;height:78px}
+  .site-cursor.link{width:38px;height:38px}
+  .site-cursor span{opacity:0;transition:opacity .2s}
+  .site-cursor.big span{opacity:1}
+  .site-cursor.down{width:10px;height:10px}
   .scroll-progress{position:fixed;top:0;left:0;height:3px;background:var(--ink);
     z-index:1000;width:0%;pointer-events:none}
 
@@ -81,8 +93,8 @@
     display:flex;flex-direction:column;align-items:center;gap:1.2rem;padding:0 1rem;pointer-events:none}
   .hero-collage-title{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--ink);
     font-size:clamp(2.7rem,6.6vw,5.8rem);line-height:1;letter-spacing:0;
-    clip-path:inset(0 0 100% 0);animation:heroTitleIn 1.4s .2s var(--ease) forwards}
-  @keyframes heroTitleIn{to{clip-path:inset(0 0 0 0)}}
+    clip-path:inset(-.3em -.3em 100% -.3em);animation:heroTitleIn 1.4s .2s var(--ease) forwards}
+  @keyframes heroTitleIn{to{clip-path:inset(-.3em -.3em -.3em -.3em)}}
   .hero-collage-title em{font-style:normal;font-weight:400;color:var(--ink-soft)}
   /* small pink pill at the bottom of the hero, bouncing gently to cue scrolling */
   .scroll-hint{position:absolute;left:50%;bottom:6.5rem;transform:translateX(-50%);z-index:6;
@@ -243,7 +255,7 @@
   .phone-shadow{position:absolute;bottom:-4px;left:50%;width:150px;height:22px;margin-left:-75px;border-radius:50%;
     background:radial-gradient(ellipse,rgba(29,74,54,.35),transparent 70%);filter:blur(4px);pointer-events:none}
   .phone-wrap{position:relative;top:-2.2rem}
-  @media(max-width:880px){.phone-stage{height:380px}.phone3d{transform-origin:center;scale:.9}}
+  @media(max-width:880px){.phone-wrap{top:0;margin-top:2.2rem}.phone-stage{height:460px}.phone3d{transform-origin:center;scale:.9}}
   .about-photo{display:block;width:100%;max-width:320px;height:400px;object-fit:cover;object-position:center bottom;border-radius:0;
     filter:drop-shadow(0 0 24px rgba(40,40,45,.16));transform-origin:50% 100%;transition:transform .4s var(--ease)}
   .about-photo:hover{transform:scale(1.02)}
@@ -456,6 +468,50 @@
   .mb-base{position:relative;height:15px;background:linear-gradient(#e3e4e7,#b4b6ba);border-radius:0 0 18px 18px / 0 0 14px 14px;
     box-shadow:inset 0 1px 0 #f4f4f6}
   .mb-base::after{content:'';position:absolute;top:0;left:50%;width:15%;height:5px;margin-left:-7.5%;background:#9a9ca0;border-radius:0 0 8px 8px}
+  /* Milon Hai: 3D bucket hat (three.js) - the cut-out photo shows until the model is ready */
+  .hat3d-host{overflow:visible !important}
+  .hat3d-stage{position:relative;width:100%;aspect-ratio:16/10;user-select:none;-webkit-user-select:none;cursor:grab}
+  /* at the top of the page the hat is kept short enough that the next section (the app) peeks in below it */
+  #pTopWrap .hat3d-stage{aspect-ratio:auto;height:min(56vh, 60vw)}
+  @media(max-width:880px){#pTopWrap .hat3d-stage{height:min(48vh, 80vw)}}
+  /* a small 3D object beside the project title (Milon Hai's hat), slowly rolling */
+  .proj-head{position:relative}
+  /* sits on top of the left column (not inside it), so the column's scrolling edge doesn't cut it */
+  .hat3d-mini{display:none;grid-area:left;align-self:start;justify-self:end;width:150px;height:120px;
+    margin-right:2.4rem;transform:translateY(-3.6rem);z-index:3;position:relative}
+  .hat3d-mini.on{display:block}
+  .hat3d-mini .hat3d-stage{aspect-ratio:auto;height:100%}
+  .hat3d-mini .hat3d-shadow{top:66%;height:10%}
+  @media(max-width:880px){.hat3d-mini{width:110px;height:90px;margin-right:0;transform:translateY(-2.4rem)}}
+  .hat3d-stage .hat3d-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hat3d-stage .hat3d-poster{position:absolute;left:50%;top:48%;width:64%;height:auto;transform:translate(-50%,-50%);
+    transition:opacity .6s var(--ease);pointer-events:none}
+  .hat3d-stage.ready .hat3d-poster{opacity:0}
+  .hat3d-stage .hat3d-shadow{position:absolute;left:50%;top:75%;width:50%;height:9%;transform:translateX(-50%);border-radius:50%;
+    background:radial-gradient(ellipse,rgba(40,30,20,.22),transparent 70%);filter:blur(6px);pointer-events:none}
+  .hero-phones{display:flex;justify-content:center;align-items:flex-start;gap:1.6rem}
+  .hero-phones video{display:block;width:auto !important;max-width:46%;max-height:72vh;aspect-ratio:auto !important;height:auto}
+  /* Prism: patch gadget, drawn in Prism's own cable language */
+  .patch-stage{position:relative;width:100%;height:min(46vh,42vw);min-height:260px;border-radius:18px;overflow:hidden;
+    background:#0B0505;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .patch-viz{position:absolute;inset:0;width:100%;height:100%}
+  .patch-cables{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}
+  .patch-cable{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
+  .patch-node{position:absolute;top:50%;transform:translateY(-50%) scale(calc(1 + var(--beat,0) * .05));z-index:2;
+    padding:1rem 1.5rem;border-radius:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);
+    -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#fff;font-family:'REM',var(--display);font-size:.95rem;font-weight:500}
+  .patch-node.src{left:9%}
+  .patch-node.dst{right:9%}
+  .pjack{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#000;border:2.6px solid #fff;
+    display:flex;align-items:center;justify-content:center;z-index:4;touch-action:none;transition:border-color .2s,box-shadow .2s}
+  .pjack i{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.5);pointer-events:none}
+  .pjack.out{cursor:crosshair}
+  .pjack:hover,.pjack.hot,.patch-stage.on .pjack{border-color:#7fd4ff;box-shadow:0 0 8px #7fd4ff}
+  .patch-stage.grab{cursor:grab}
+  .patch-stage.dragging{cursor:grabbing}
+  .patch-hint{position:absolute;left:0;right:0;bottom:1.1rem;text-align:center;color:rgba(255,255,255,.6);font-family:'REM',var(--body);
+    font-size:.8rem;z-index:2;pointer-events:none;padding:0 1rem}
+  @media(max-width:880px){.patch-node{font-size:.78rem;padding:.75rem 1rem}.patch-node.src{left:5%}.patch-node.dst{right:5%}}
   .proj-img{width:100%;border-radius:0;position:relative;overflow:hidden;flex:none}
   .proj-img.grad{min-height:280px;background-size:cover;background-position:center}
   .proj-img img,.proj-img video{display:block;width:100%;height:auto;
@@ -954,6 +1010,7 @@
     <div class="sec-inner">
       <span class="back" id="back" role="button" tabindex="0">&larr; Back to works</span>
       <div class="proj-layout" id="pLayout">
+        <div class="hat3d-mini" id="pMiniHat" aria-hidden="true"></div>
         <div class="proj-left-col">
           <div class="proj-left">
             <div class="proj-head"><h1 id="pTitle"></h1><div class="cat-row"><div class="cat" id="pCat"></div><div class="proj-palette" id="pPalette"></div></div></div>
@@ -965,6 +1022,7 @@
           </div>
         </div>
         <div class="proj-right">
+          <div class="proj-media" id="pTopWrap" style="display:none"><div class="proj-caption" id="pTopCap"></div><div class="proj-img hat3d-host" id="pTopHost"></div></div>
           <div class="proj-media" id="pHeroWrap"><div class="proj-caption" id="pHeroCap"></div><div class="proj-img" id="pHero"></div></div>
           <div class="proj-media" id="pFeatureWrap"><div class="proj-caption" id="pFeatureCap"></div><div class="proj-feature-row" id="pFeatureRow"><div class="proj-feature-left"><div class="proj-img proj-feature-main" id="pFeatureMain"></div><div class="proj-feature-extra" id="pFeatureExtra"></div></div><div class="proj-feature-side" id="pFeatureSide"></div></div></div>
           <div class="proj-caption" id="pRowCap"></div>
@@ -987,6 +1045,7 @@
           <div class="proj-media" id="pStripWrap"><div class="proj-caption" id="pStripCap"></div><img class="proj-strip-logo" id="pStripLogo" alt=""><div class="proj-strip" id="pStrip"></div></div>
           <div class="proj-media" id="pProcessWrap"><div class="proj-caption" id="pProcessCap"></div><div class="proj-bts-row" id="pBts"></div><div class="proj-process" id="pProcess"></div></div>
           <div class="proj-media" id="pPitchWrap"><div class="proj-caption" id="pPitchCap"></div><div class="proj-pitch-strip" id="pPitchStrip"></div></div>
+          <div class="proj-media" id="pBottomWrap" style="display:none"><div class="proj-caption" id="pBottomCap"></div><div class="proj-img" id="pBottomHost"></div></div>
           <div class="archive-grid" id="archiveGrid"></div>
         </div>
       </div>
@@ -1254,7 +1313,13 @@ function openProject(id, list){
     heroEl.innerHTML = p.heroMacbook
       ? `<div class="macbook"><div class="mb-lid"><div class="mb-screen">${heroVid}</div></div><div class="mb-base"></div></div>`
       : heroVid
-      + (p.heroVideo2 ? `<video src="${p.heroVideo2}" autoplay muted loop playsinline style="display:block;width:100%;aspect-ratio:auto;margin-top:1.2rem"></video>` : '');
+      + (p.heroVideo2 && !p.heroVideoSide ? `<video src="${p.heroVideo2}" autoplay muted loop playsinline style="display:block;width:100%;aspect-ratio:auto;margin-top:1.2rem"></video>` : '');
+    // heroVideoSide: a second phone recording stands next to the first one
+    if(p.heroVideo2 && p.heroVideoSide){
+      heroEl.innerHTML = `<div class="hero-phones">`
+        + `<video src="${p.heroVideo}" poster="${p.heroVideoPoster||''}" autoplay muted loop playsinline></video>`
+        + `<video src="${p.heroVideo2}" autoplay muted loop playsinline></video></div>`;
+    }
   } else if(p.video){
     heroEl.classList.remove('grad');
     heroEl.style.background = 'none';
@@ -1268,6 +1333,23 @@ function openProject(id, list){
     setProjImg(heroEl, p.img, thumb(p), p.title);
   }
   setCaption('pHeroCap', p.heroCaption);
+  // Prism's Sound -> Visual cable sits at the very bottom of the page
+  const bottomWrap = document.getElementById('pBottomWrap'), bottomHost = document.getElementById('pBottomHost');
+  if(p.patch){ bottomWrap.style.display = ''; setCaption('pBottomCap', p.patch.caption || ''); mountPatch(bottomHost, p.patch); }
+  else { bottomWrap.style.display = 'none'; bottomHost.innerHTML = ''; }
+  const miniHat = document.getElementById('pMiniHat');
+  if(p.hat3d && p.hat3dMini){ miniHat.classList.add('on'); mountHat3d(miniHat, p.hat3d, {roll:true, startAng:4.573}); }   /* small, just spins in place; opens with 'חולה עלייך' just right of centre */
+  else { miniHat.classList.remove('on'); miniHat.innerHTML = ''; }
+  // a 3D object can open the page, above the hero (Milon Hai's hat)
+  const topWrap = document.getElementById('pTopWrap'), topHost = document.getElementById('pTopHost');
+  if(p.hat3d && p.hat3dFirst){
+    topWrap.style.display = '';
+    setCaption('pTopCap', p.hat3dCaption || '');
+    mountHat3d(topHost, p.hat3d);
+  } else {
+    topWrap.style.display = 'none';
+    topHost.innerHTML = '';          // stops a hat left from another page
+  }
   document.getElementById('pHeroWrap').style.display = p.noHero ? 'none' : '';
   document.getElementById('pFeatureWrap').style.display = p.featureMain ? '' : 'none';
   setProjImg(document.getElementById('pFeatureMain'), p.featureMain, `linear-gradient(${p.ang}deg, ${p.c1}, ${p.c2})`, p.title, p.featureMainCompact);
@@ -1355,6 +1437,7 @@ function openProject(id, list){
   document.getElementById('pBigStack').classList.toggle('side-by-side', !!p.bigImgRow);
   // bigImgSubCaptions: optional small label above an individual image (same index as in bigImg)
   const bigTile = (src, i) => {
+    if(p.hat3d && !p.hat3dFirst && i === 0) return `<div class="proj-img hat3d-host"></div>`;
     const sub = (p.bigImgSubCaptions && p.bigImgSubCaptions[i - 0]) || '';
     const tile = /\.(mp4|mov|webm)$/i.test(src)
       ? `<div class="proj-img"><video src="${src}" autoplay muted loop playsinline></video></div>`
@@ -1390,7 +1473,9 @@ function openProject(id, list){
         return `<div class="proj-icons-tile"><div class="it-head">Canvas tools</div><div class="it-grid">${tools.map(tool).join('')}</div>`
           + `<div class="it-head">Interface</div><div class="it-grid">${ui.map(uiItem).join('')}</div></div>`;
       })() : '');
-  setCaption('pBigCap', bigImgs.length ? p.bigImgCaption : '');
+  setCaption('pBigCap', (bigImgs.length || p.moodboard) ? p.bigImgCaption : '');
+  const hatHost = document.querySelector('#pBigStack .hat3d-host');
+  if(hatHost) mountHat3d(hatHost, p.hat3d);
   const colorStripEl = document.getElementById('pColorStrip');
   const brandColors = p.brandColors || [];
   colorStripEl.style.display = brandColors.length ? 'flex' : 'none';
@@ -1519,12 +1604,15 @@ document.addEventListener('keydown',(e)=>{
 
 /* ---------- MY WORKS PAGE (separate page, grid of 10) ---------- */
 const ALLWORKS_ALL = [
-  {title:'Prism', cat:'UI / UX', year:'2024', client:'Prism', role:'Product Design', tools:'Figma, Framer', c1:'#FF1907', c2:'#000EA7', c3:'#671590', c4:'#000000', c5:'#ffffff', ang:160, img:'prism.jpg', heroVideo:'prism-flow.mp4', heroVideoPoster:'prism-flow-poster.jpg', heroCaption:'Create vision Sketch',
+  {title:'Prism', cat:'UI / UX', year:'2024', client:'Prism', role:'Product Design', tools:'Figma, Framer', patch:{caption:'Try it', from:'Sound', to:'Visual'}, c1:'#FF1907', c2:'#000EA7', c3:'#671590', c4:'#000000', c5:'#ffffff', ang:160, img:'prism.jpg', heroVideo:'prism-flow.mp4', heroVideoPoster:'prism-flow-poster.jpg', heroCaption:'Create vision Sketch',
    img1:'prism-flow-copy.mp4', img1Caption:'Patch the Canvas', img2:'prism-flow-2.mp4', img2Caption:'Your DROP visual is ready',
    bigImg:['prism-promo.mp4','prism-laptop.jpg'], bigImgCaption:'Visual Identity',
    lead:'A tool for creating visual identity for music - a prototype built as a UI/UX studio project at Bezalel in partnership with Lightricks.',
    body:['The idea: to let independent artists, with no budget, studio, or designer, turn a song into a moving visual - a vertical Spotify Canvas (9:16) that plays beneath the track, along with visuals for social media and live performances.','The conceptual core is “Album DNA”: each album gets a single, unified generative visual identity, and every song inherits its own variation from it - so all the tracks feel like one family without being identical. Living covers for every track.','The user experience is built around the metaphor of a modular synthesizer / patch cables: the user “connects cables” between different inputs - image, color, texture, mood, lyrics - into a canvas, and everything feeds into the visual.','Technically, it’s a single-file HTML application, with all media embedded as base64 and an iframe-based screen architecture.']},
-  {title:'Unfiled', cat:'', year:'', client:'', role:'', tools:'', c1:'#E8B4CB', c2:'#2B2A29', ang:140, img:'unfiled-unfiled-archive-map.jpg', noHero:true,
+  {title:'Unfiled', cat:'', year:'', client:'', role:'', tools:'', c1:'#E8B4CB', c2:'#2B2A29', ang:140, img:'unfiled-unfiled-archive-map.jpg', heroImg:'unfiled-unfiled-home.jpg', heroCaption:'The archive',
+   bigImg:['unfiled-unfiled-map.jpg','unfiled-unfiled-topics.jpg','unfiled-unfiled-folder.jpg','unfiled-unfiled-extension.jpg'],
+   bigImgSubCaptions:['The map - kinds of gap','Inside the topics','A topic folder - Women inventors','The extension - Default, a fictional AI'],
+   bigImgCaption:'Inside the archive',
    lead:'Coming soon', body:[]},
   {title:'Kodo', cat:'Visual Identity \u2219 UI/UX', year:'2026', client:'KODO', role:'Brand Identity, Packaging', tools:'Figma, Illustrator', c1:'#afd3e4', c2:'#6297d8', c3:'#f09035', c4:'#e4542d', c5:'#4da34e', c6:'#ee7cb1', c7:'#f0ebe0', ang:130, img:'kodo.jpg', heroMacbook:true, heroVideo:'kodo-desktop-flow.mp4', heroVideoPoster:'kodo-desktop-flow-poster.jpg', heroCaption:'The desktop building interface', img1:'kodo-flow-cropped.mp4', img1Compact:true, img1Caption:'The mobile onboarding flow', img2:'kodo.jpg', img2Caption:'The full Cyber Deck Creative Kit', img3:'kodo-hero.jpg',
    strip:['kodo-icon-led.png','kodo-icon-network.png','kodo-icon-screen.png','kodo-icon-button.png','kodo-icon-pi1.png','kodo-icon-pi2.png','kodo-icon-wires.png'], stripCaption:'Branding', stripLogo:'kodo-group-57.png',
@@ -1551,9 +1639,10 @@ const ALLWORKS_ALL = [
    img1:'maskit-code-detail.mp4', img1Compact:true,
    lead:'The project presents a speculative future scenario in which tangibility has completely vanished, and the world exists exclusively within a digital realm.',
    body:['In this reality, the historic brand “Maskit” undergoes a transformation, serving as a marketplace for virtual assets. The historical garments no longer exist in physical form; instead, they are sold as incredibly detailed text prompts.','Through words and code, Maskit preserves the haute couture, luxury, and exclusivity that characterized the original brand.','Within the void of the virtual world, the “New Maskit” yearns for and echoes materiality. It seeks a way back to the physical world, doing so by integrating visual and conceptual elements from the realms of print, craft, and manual making, acting as a bridge that connects the digital with the human.']},
-  {title:'Milon Hai', cat:'Visual Identity \u2219 UI/UX \u2219 Branding', year:'2026', client:'Milon Hai', role:'Pattern Design, Merch', tools:'Illustrator, Photoshop', c1:'#ED0560', c2:'#FFDB5A', c3:'#2A52BE', c4:'#005F10', c5:'#F9C4D3', c6:'#EE4C01', ang:135, img:'milon-hai.jpg', heroVideo:'milon-hai-flow.mp4', heroVideoPoster:'milon-hai-flow-poster.jpg', heroVideoCompact:true, heroCaption:'app flow', img1:'milon-hai-landing-flow-v2.mp4', img1Compact:true, img1Caption:'landing page',
+  {title:'Milon Hai', cat:'Visual Identity \u2219 UI/UX \u2219 Branding', year:'2026', client:'Milon Hai', role:'Pattern Design, Merch', tools:'Illustrator, Photoshop', c1:'#ED0560', c2:'#FFDB5A', c3:'#2A52BE', c4:'#005F10', c5:'#F9C4D3', c6:'#EE4C01', ang:135, img:'milon-hai.jpg', heroVideo:'milon-hai-flow.mp4', heroVideoPoster:'milon-hai-flow-poster.jpg', heroVideoCompact:true, heroVideo2:'milon-hai-milon-hai-flow-2.mp4?v=2', heroVideoSide:true, heroCaption:'app flow', img1:'milon-hai-landing-flow-v2.mp4', img1Compact:true, img1Caption:'landing page',
    moodboard:{dir:'milon-hai-moodboard/', aspect:5199/3152, caption:'Mood Board', items:[["x-pavement.webp",0.1215,0.298,0.173,1],["x-lollipop.webp",0.705,0.358,0.143,2],["x-beach.webp",0.848,0.273,0.152,3],["m26.webp",0.2955,0.0387,0.2424,4],["m00.webp",0.1407,0.6471,0.2481,5],["m27.webp",0.0516,-0.0001,0.1473,6],["m19.webp",0.5401,0.0387,0.1646,7],["m22.webp",0.7728,0.5644,0.1506,8],["m21.webp",0.7078,0.0661,0.1582,9],["m11.webp",0.2218,0.4885,0.1883,10],["m23.webp",0.0615,0.6496,0.1438,11],["m02.webp",0.5988,0.4002,0.1058,12],["m24.webp",0.3668,0.8359,0.1484,13],["m28.webp",0.201,0.0589,0.1023,14],["m17.webp",0.5099,0.6175,0.1666,15],["m10.webp",0.4874,0.4269,0.1119,16],["m05.webp",0.0717,0.5029,0.1124,17],["m20.webp",0.6015,0.8234,0.123,18],["m08.webp",0.0,0.3302,0.1205,19],["m25.webp",0.3826,0.5983,0.1303,20],["m07.webp",0.281,0.4123,0.1301,21],["m06.webp",0.6764,0.71,0.096,22],["m14.webp",0.5293,0.7659,0.1236,23],["m04.webp",0.7046,0.5648,0.0907,24],["m09.webp",0.3983,0.4123,0.0883,25],["m18.webp",0.1738,0.4854,0.0784,26],["m13.webp",0.6373,0.7658,0.1201,27],["m15.webp",0.5098,0.8551,0.1144,28],["m16.webp",0.3983,0.7512,0.1254,29],["m01.webp",0.0786,0.196,0.1192,30],["m03.webp",0.7157,0.8461,0.0713,31],["m12.webp",0.6545,0.633,0.0856,32]]}, // [file, left, top, width (fractions of the board), z-index]
-   bigImg:'milon-hai.jpg', bigImgCaption:'Branding',
+   bigImgCaption:'Branding', hat3dMini:true,
+   hat3d:{model:'milon-hai-hat-model.js?v=6', texture:'milon-hai-hat-pattern.jpg?v=4', textureScript:'milon-hai-hat-pattern.js?v=4', poster:'milon-hai-hat-cutout.webp'},
    brandColors:['#EE4C01','#9ACDFF','#F9C4D3','#005F10','#FFDB5A','#2A52BE','#EC0760','#FBFAF6','#000000'],
    lead:'\u2018Milon Hai\u2019 is a concept app developed around a gap we identified among new immigrants in Israel: the lack of tools that teach the actual cultural context of local slang.',
    body:['The result is an app that serves as a social and experiential platform, allowing users to \u2018collect\u2019 the Israeli street - from coffee shop slang to workplace expressions.','It goes beyond literal translations (\u2018what does it mean?\u2019), providing the full cultural context: tone, humor, and the situations in which each word is appropriately used.']},
@@ -2180,6 +2269,439 @@ updateScrollProgress();
   }
   requestAnimationFrame(frame);
 })();
+
+/* ---------- custom cursor ---------- */
+(function(){
+  const fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(!fine || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cur = document.createElement('div');
+  cur.className = 'site-cursor';
+  cur.innerHTML = '<span></span>';
+  document.body.appendChild(cur);
+  document.body.classList.add('has-cursor');
+  const label = cur.querySelector('span');
+  let x = innerWidth/2, y = innerHeight/2, tx = x, ty = y, shown = false;
+  const LABELS = [
+    ['#phoneStage', 'Drag'],
+    ['.hat3d-stage', 'Drag'],
+    ['.pjack.out', 'Drag'],
+    ['.work-row', 'View'],
+    ['.wid-card img, .wid-pills a', 'Open'],
+    ['.about-resume', 'Open'],
+    ['.site-link', 'Visit'],
+    ['.fav-card', 'View']
+  ];
+  const LINKS = 'a, button, [role="button"], [role="link"], .card, .proj-media img, .proj-media video, summary';
+  function palette(el){
+    let bg = '#F2C6DA', fg = '#1D4A36';
+    const proj = el.closest && el.closest('#project');
+    if(proj){
+      if(proj.classList.contains('proj-light-accent')){ bg = '#F2C6DA'; fg = '#1D4A36'; }
+      else { bg = '#1D4A36'; fg = '#F2C6DA'; }
+    } else {
+      const sec = el.closest && el.closest('.section');
+      if(sec){
+        const cs = getComputedStyle(sec);
+        const ink = cs.getPropertyValue('--ink').trim(), sbg = cs.getPropertyValue('--bg').trim();
+        if(ink && sbg){
+          if(sbg.toLowerCase() === '#1d4a36'){ bg = '#F2C6DA'; fg = '#1D4A36'; }   // green sections: pink cursor
+          else { bg = ink; fg = sbg; }
+        }
+      }
+    }
+    cur.style.setProperty('--cur-bg', bg); cur.style.setProperty('--cur-fg', fg);
+  }
+  document.addEventListener('mousemove', e=>{
+    tx = e.clientX; ty = e.clientY;
+    if(!shown){ x = tx; y = ty; shown = true; cur.classList.add('show'); }
+    const el = e.target;
+    if(!(el instanceof Element)) return;
+    palette(el);
+    let text = '';
+    for(const [sel, t] of LABELS){ if(el.closest(sel)){ text = t; break; } }
+    if(text){ label.textContent = text; cur.classList.add('big'); cur.classList.remove('link'); }
+    else {
+      cur.classList.remove('big');
+      cur.classList.toggle('link', !!el.closest(LINKS));
+    }
+  }, {passive:true});
+  document.addEventListener('mousedown', ()=>cur.classList.add('down'));
+  document.addEventListener('mouseup', ()=>cur.classList.remove('down'));
+  document.addEventListener('mouseleave', ()=>{ shown = false; cur.classList.remove('show'); });
+  (function loop(){
+    x += (tx - x) * 0.22; y += (ty - y) * 0.22;
+    cur.style.left = x + 'px'; cur.style.top = y + 'px';
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ---------- Milon Hai: a 3D bucket hat wearing the sticker print, spinning slowly; drag to turn it ---------- */
+var threePromise = null;   // var, not let: openProject can run (from a shared link) before this line
+function loadThree(){
+  if(window.THREE) return Promise.resolve(window.THREE);
+  if(threePromise) return threePromise;
+  threePromise = new Promise((res, rej)=>{
+    const sc = document.createElement('script');
+    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    sc.onload = ()=> window.THREE ? res(window.THREE) : rej();
+    sc.onerror = rej;
+    document.head.appendChild(sc);
+  });
+  return threePromise;
+}
+const scriptOnce = {};
+function loadScriptOnce(src){
+  if(!scriptOnce[src]) scriptOnce[src] = new Promise((res, rej)=>{
+    const sc = document.createElement('script');
+    sc.src = src; sc.onload = res; sc.onerror = rej;
+    document.head.appendChild(sc);
+  });
+  return scriptOnce[src];
+}
+function mountHat3d(host, cfg, opts){
+  host.innerHTML = `<div class="hat3d-stage" aria-label="3D Milon Hai bucket hat - drag to turn it">
+      <div class="hat3d-shadow"></div>
+      <img class="hat3d-poster" src="${cfg.poster}" alt="Milon Hai bucket hat">
+    </div>`;
+  const stage = host.querySelector('.hat3d-stage');
+  // three.js, the hat model and its print first - if anything fails the cut-out photo simply stays
+  loadThree()
+    .then(T=> Promise.all([
+      window.HAT_MODEL ? null : loadScriptOnce(cfg.model),
+      window.HAT_PATTERN_SRC ? null : loadScriptOnce(cfg.textureScript),
+      // soft studio reflections, like a real object in a room (optional - the lights below work without it)
+      T.RoomEnvironment ? null : loadScriptOnce('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js').catch(()=>{})
+    ]).then(()=> new Promise((res, rej)=> new T.TextureLoader().load(window.HAT_PATTERN_SRC || cfg.texture, res, undefined, rej)))
+      .then(print=>{ if(stage.isConnected && window.HAT_MODEL) buildHat(T, stage, print, opts || {}); }))
+    .catch(()=>{});
+}
+function hatGeometry(T){
+  const M = window.HAT_MODEL;
+  if(!M._geo){
+    const raw = atob(M.b64), bin = new Uint8Array(raw.length);
+    for(let i = 0; i < raw.length; i++) bin[i] = raw.charCodeAt(i);
+    const nv = M.nv, nf = M.nf, buf = bin.buffer;
+    const qp = new Uint16Array(buf, 0, nv * 3);
+    const qn = new Int8Array(buf, nv * 6, nv * 3);
+    const uvOff = nv * 9 + M.npad;
+    const qu = new Uint16Array(buf, uvOff, nv * 2);
+    const qi = new Uint16Array(buf, uvOff + nv * 4, nf * 3);
+    const topOff = uvOff + nv * 4 + nf * 6;
+    const qt = new Uint16Array(buf, topOff, nv * 2);           // flat print coordinates for the crown top
+    const qw = new Uint8Array(buf, topOff + nv * 4, nv);       // how much of the top print each point takes (fades in near the top)
+    const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2);
+    for(let i = 0; i < nv * 3; i++){
+      const a = i % 3;
+      pos[i] = M.pmin[a] + qp[i] / 65535 * (M.pmax[a] - M.pmin[a]);
+      nor[i] = qn[i] / 127;
+    }
+    const uvTop = new Float32Array(nv * 2), topW = new Float32Array(nv);
+    for(let i = 0; i < nv * 2; i++){
+      const a = i % 2;
+      uv[i] = M.umin[a] + qu[i] / 65535 * (M.umax[a] - M.umin[a]);
+      uvTop[i] = M.tmin[a] + qt[i] / 65535 * (M.tmax[a] - M.tmin[a]);
+    }
+    for(let i = 0; i < nv; i++) topW[i] = qw[i] / 255;
+    const g = new T.BufferGeometry();
+    g.setAttribute('position', new T.BufferAttribute(pos, 3));
+    g.setAttribute('normal', new T.BufferAttribute(nor, 3));
+    g.setAttribute('uv', new T.BufferAttribute(uv, 2));
+    g.setAttribute('uvTop', new T.BufferAttribute(uvTop, 2));
+    g.setAttribute('topW', new T.BufferAttribute(topW, 1));
+    g.setIndex(new T.BufferAttribute(new Uint16Array(qi), 1));
+    M._geo = g;
+  }
+  return M._geo;
+}
+function buildHat(T, stage, print, opts){
+  opts = opts || {};
+  let renderer;
+  try{ renderer = new T.WebGLRenderer({antialias:true, alpha:true}); }catch(e){ return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = T.sRGBEncoding;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  const cv = renderer.domElement;
+  cv.className = 'hat3d-canvas';
+  stage.appendChild(cv);
+
+  const scene = new T.Scene();
+  if(T.RoomEnvironment){
+    const pm = new T.PMREMGenerator(renderer);
+    scene.environment = pm.fromScene(new T.RoomEnvironment(), 0.04).texture;
+    pm.dispose();
+  }
+  const camera = new T.PerspectiveCamera(26, 1, 0.1, 50);
+  const LOOK = new T.Vector3(0, opts.roll ? -0.1 : 0.3, 0);   // the small one sits high in its box (the box can't go above the column)
+  scene.add(new T.HemisphereLight(0xf4f7ff, 0x8f8473, scene.environment ? 0.12 : 0.36));
+  const sun = new T.DirectionalLight(0xfff4e6, scene.environment ? 0.45 : 0.68);
+  sun.position.set(3.4, 3.6, 2.0);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.camera.left = sun.shadow.camera.bottom = -2.4;
+  sun.shadow.camera.right = sun.shadow.camera.top = 2.4;
+  sun.shadow.radius = 5;
+  sun.shadow.bias = -0.0008;
+  scene.add(sun);
+  const fill = new T.DirectionalLight(0xe8eeff, 0.15); fill.position.set(-3, 1.2, -2.5); scene.add(fill);
+
+  // cotton twill, as a fine bump so the light catches the cloth
+  const wv = document.createElement('canvas'); wv.width = wv.height = 256;
+  const wx = wv.getContext('2d');
+  wx.fillStyle = '#808080'; wx.fillRect(0, 0, 256, 256);
+  for(let i = -256; i < 512; i += 8){
+    wx.strokeStyle = 'rgba(255,255,255,.55)'; wx.lineWidth = 3;
+    wx.beginPath(); wx.moveTo(i, 0); wx.lineTo(i + 256, 256); wx.stroke();
+    wx.strokeStyle = 'rgba(0,0,0,.35)'; wx.lineWidth = 1.5;
+    wx.beginPath(); wx.moveTo(i + 4, 0); wx.lineTo(i + 260, 256); wx.stroke();
+  }
+  const weave = new T.CanvasTexture(wv);
+  weave.wrapS = weave.wrapT = T.RepeatWrapping; weave.repeat.set(90, 110);
+
+  print.wrapS = print.wrapT = T.RepeatWrapping;
+  print.encoding = T.sRGBEncoding;
+  print.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  print.needsUpdate = true;
+  const mat = new T.MeshStandardMaterial({map:print, roughness:.95, metalness:0, side:T.DoubleSide,
+    bumpMap:weave, bumpScale:.0022, envMapIntensity:.24, color:0xd8d2c6});   // a touch darker so the cream reads as cloth, not glare
+  // the print wraps around the sides; on the crown top it is laid flat instead (no pinched star at the top),
+  // and the two fade into each other along a narrow band so nothing looks cut
+  mat.onBeforeCompile = sh=>{
+    sh.vertexShader = 'attribute vec2 uvTop;\nattribute float topW;\nvarying vec2 vUvTop;\nvarying float vTopW;\n' +
+      sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n  vUvTop = uvTop; vTopW = topW;');
+    sh.fragmentShader = 'varying vec2 vUvTop;\nvarying float vTopW;\n' +
+      sh.fragmentShader.replace('#include <map_fragment>',
+        '#ifdef USE_MAP\n  vec4 texelColor = mix(texture2D(map, vUv), texture2D(map, vUvTop), vTopW);\n  texelColor = mapTexelToLinear(texelColor);\n  diffuseColor *= texelColor;\n#endif');
+  };
+
+  const hat = new T.Mesh(hatGeometry(T), mat);
+  hat.castShadow = true; hat.receiveShadow = true;
+  hat.scale.setScalar(3);
+  const spin = new T.Group();       // turns around the crown, so the hat spins in place
+  spin.add(hat);
+  spin.position.y = 0.2;
+  scene.add(spin);
+  stage.classList.add('ready');
+
+  function size(){
+    const w = stage.clientWidth, h = stage.clientHeight || 1;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    const base = opts.roll ? 7.8 : 6.4;            // the small rolling one gets a little more room so it never clips
+    const d = camera.aspect < 1 ? base / camera.aspect * .82 : base;   // keep the whole hat in frame on narrow screens
+    camera.position.set(0, 1.2, d);
+    camera.lookAt(LOOK);
+    camera.updateProjectionMatrix();
+  }
+  size();
+  const ro = window.ResizeObserver ? new ResizeObserver(size) : null;
+  if(ro) ro.observe(stage); else window.addEventListener('resize', size);
+
+  // spin + drag (same feel as the phone in About)
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ang = opts.startAng !== undefined ? opts.startAng : -0.6, vel = 0, tilt = 0, tiltT = 0, dragging = false, lastX = 0, lastY = 0, lastT = 0, visible = true;
+  const io = new IntersectionObserver(es=>{ visible = es[0].isIntersecting; });
+  io.observe(stage);
+  stage.style.touchAction = 'pan-y';
+  stage.addEventListener('pointerdown', e=>{
+    dragging = true; vel = 0; lastX = e.clientX; lastY = e.clientY; lastT = performance.now();
+    try{ stage.setPointerCapture(e.pointerId); }catch(_){}
+  });
+  stage.addEventListener('pointermove', e=>{
+    if(dragging){
+      const dx = e.clientX - lastX, dy = e.clientY - lastY, now = performance.now();
+      ang += dx * 0.011;
+      if(!opts.roll) tiltT = Math.max(-0.3, Math.min(0.45, tiltT + dy * 0.004));
+      vel = (dx * 0.011) / (Math.max(1, now - lastT) / 1000);
+      lastX = e.clientX; lastY = e.clientY; lastT = now;
+    } else if(e.pointerType === 'mouse' && !opts.roll){
+      const r = stage.getBoundingClientRect();
+      tiltT = ((e.clientY - r.top) / r.height - .5) * 0.25;
+    }
+  });
+  const up = ()=>{ dragging = false; };
+  stage.addEventListener('pointerup', up);
+  stage.addEventListener('pointercancel', up);
+  stage.addEventListener('pointerleave', ()=>{ if(!dragging) tiltT = 0; });
+
+  let last = performance.now(), raf = 0;
+  function frame(t){
+    if(!stage.isConnected){ destroy(); return; }   // the project page was swapped - clean up
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (t - last) / 1000); last = t;
+    const overlay = document.getElementById('project');
+    if(!visible || document.hidden || (overlay && !overlay.classList.contains('open'))) return;
+    if(!dragging){
+      ang += ((reduce ? 0 : 0.3) + vel) * dt;
+      vel *= Math.pow(0.05, dt);
+    }
+    tilt += (tiltT - tilt) * 0.08;
+    spin.rotation.y = ang;
+    spin.rotation.x = 0.04 + tilt;
+    renderer.render(scene, camera);
+  }
+  raf = requestAnimationFrame(frame);
+
+  function destroy(){
+    cancelAnimationFrame(raf);
+    io.disconnect(); if(ro) ro.disconnect();
+    mat.dispose(); weave.dispose(); print.dispose();
+    if(scene.environment) scene.environment.dispose();
+    renderer.dispose();            // the geometry is kept (cached) for the next time the page opens
+  }
+  return {destroy};
+}
+
+
+/* ---------- Prism: "patch" gadget, in Prism's own cable language (white S-curve cables, black jacks, metal plugs):
+   drag the plug from Sound into Visual and the Prism gradient wakes up to a beat; pull it out and it goes dark ---------- */
+function mountPatch(host, cfg){
+  cfg = cfg || {};
+  const HINT_OFF = cfg.hint || 'Drag the cable from Sound into Visual';
+  const HINT_ON = cfg.onHint || 'Connected - the sound is shaping the visual. Pull the plug to disconnect';
+  host.innerHTML = `<div class="patch-stage">
+      <canvas class="patch-viz"></canvas>
+      <div class="patch-node src"><span class="pn-label">${cfg.from || 'Sound'}</span></div>
+      <div class="patch-node dst"><span class="pn-label">${cfg.to || 'Visual'}</span></div>
+      <span class="pjack out" tabindex="0" role="button" aria-label="Cable - drag it into ${cfg.to || 'Visual'}"><i></i></span>
+      <span class="pjack in"><i></i></span>
+      <svg class="patch-cables" aria-hidden="true"><path class="patch-cable"/><g class="patch-plug"></g></svg>
+      <div class="patch-hint">${HINT_OFF}</div>
+    </div>`;
+  const st = host.querySelector('.patch-stage');
+  const cv = st.querySelector('.patch-viz'), ctx = cv.getContext('2d');
+  const cable = st.querySelector('.patch-cable'), plugG = st.querySelector('.patch-plug');
+  const outJ = st.querySelector('.pjack.out'), inJ = st.querySelector('.pjack.in');
+  const srcN = st.querySelector('.patch-node.src'), dstN = st.querySelector('.patch-node.dst');
+  const hint = st.querySelector('.patch-hint');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let W = 0, H = 0, dpr = 1, a = {x:0, y:0}, b = {x:0, y:0};
+  const end = {x:0, y:0, vx:0, vy:0};
+  let dragging = false, connected = false, level = 0, visible = true, raf = 0, last = performance.now(), t0 = last;
+
+  // the jacks sit on the facing edges of the two glass cards, like Prism's .hjack
+  function place(){
+    const s = st.getBoundingClientRect(), r1 = srcN.getBoundingClientRect(), r2 = dstN.getBoundingClientRect();
+    a = {x:r1.right - s.left, y:r1.top + r1.height / 2 - s.top};
+    b = {x:r2.left - s.left, y:r2.top + r2.height / 2 - s.top};
+    outJ.style.left = a.x + 'px'; outJ.style.top = a.y + 'px';
+    inJ.style.left = b.x + 'px'; inJ.style.top = b.y + 'px';
+  }
+  const rest = ()=>({x:a.x + Math.min(70, W * .09), y:a.y + Math.min(120, H * .32)});   // where the loose plug hangs
+  function size(){
+    const r = st.getBoundingClientRect();
+    W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr;
+    place();
+    if(!dragging && !connected){ const r0 = rest(); end.x = r0.x; end.y = r0.y; }
+    if(connected){ end.x = b.x; end.y = b.y; }
+  }
+
+  // Prism's cable curve (horizontal S) and its jack plug
+  const bez = (p, q)=>{ const dx = q.x - p.x, mx = p.x + dx * .5 + (Math.abs(dx) < 60 ? 60 : 0);
+    return {d:`M${p.x},${p.y} C ${mx},${p.y} ${mx},${q.y} ${q.x},${q.y}`, c2:{x:mx, y:q.y}}; };
+  const LN = (x1, y1, x2, y2, col, w)=> `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+  function plugFx(P, ctrl){
+    const dx = ctrl.x - P.x, dy = ctrl.y - P.y, L0 = Math.hypot(dx, dy) || 1, ux = dx / L0, uy = dy / L0, nx = -uy, ny = ux;
+    const R = 4.6, BL = 18, bw = 9.5, cw = 5.7;
+    const sx = P.x + ux * R * .5, sy = P.y + uy * R * .5, bx = P.x + ux * BL, by = P.y + uy * BL;
+    return LN(sx, sy, bx, by, 'rgba(0,0,0,.6)', bw + 3.5) + LN(sx, sy, bx, by, '#bdc0c8', bw) + LN(sx, sy, bx, by, '#ffffff', bw * .34)
+      + LN(bx - nx * cw, by - ny * cw, bx + nx * cw, by + ny * cw, 'rgba(0,0,0,.6)', 6.5) + LN(bx - nx * cw, by - ny * cw, bx + nx * cw, by + ny * cw, '#e9ebf0', 3.6)
+      + `<circle cx="${P.x.toFixed(1)}" cy="${P.y.toFixed(1)}" r="${(R * .82).toFixed(1)}" fill="#fff"/>`;
+  }
+
+  function setConnected(on){
+    connected = on;
+    st.classList.toggle('on', on);
+    hint.textContent = on ? HINT_ON : HINT_OFF;
+    if(on){ end.x = b.x; end.y = b.y; end.vx = end.vy = 0; }
+  }
+
+  const pt = e=>{ const s = st.getBoundingClientRect(); return {x:e.clientX - s.left, y:e.clientY - s.top}; };
+  let downAt = null, unplugged = false;
+  function down(e){
+    const p = pt(e);
+    const nearPlug = Math.hypot(p.x - end.x, p.y - end.y) < 30, onOut = e.target.closest && e.target.closest('.pjack.out');
+    if(!(nearPlug || onOut)) return;
+    e.preventDefault();
+    unplugged = connected;                 // grabbing a plugged-in cable pulls it out
+    if(connected) setConnected(false);
+    dragging = true; st.classList.add('dragging');
+    downAt = p; end.x = p.x; end.y = p.y;
+    try{ st.setPointerCapture(e.pointerId); }catch(_){}
+  }
+  function move(e){
+    const p = pt(e);
+    st.classList.toggle('grab', Math.hypot(p.x - end.x, p.y - end.y) < 30);
+    if(!dragging) return;
+    end.x = p.x; end.y = p.y;
+    inJ.classList.toggle('hot', Math.hypot(p.x - b.x, p.y - b.y) < 44);
+  }
+  function up(e){
+    if(!dragging) return;
+    dragging = false; st.classList.remove('dragging'); inJ.classList.remove('hot');
+    const moved = downAt && e ? Math.hypot(pt(e).x - downAt.x, pt(e).y - downAt.y) : 99;
+    if(unplugged && moved < 8) return;     // just a click: leave it out, it swings back down
+    if(Math.hypot(end.x - b.x, end.y - b.y) < 44) setConnected(true);
+  }
+  st.addEventListener('pointerdown', down);
+  st.addEventListener('pointermove', move);
+  st.addEventListener('pointerup', up);
+  st.addEventListener('pointercancel', up);
+  outJ.addEventListener('keydown', e=>{ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); setConnected(!connected); if(!connected){ const r0 = rest(); end.x = r0.x; end.y = r0.y; } } });
+
+  const io = new IntersectionObserver(es=>{ visible = es[0].isIntersecting; });
+  io.observe(st);
+  const ro = window.ResizeObserver ? new ResizeObserver(size) : null;
+  if(ro) ro.observe(st); else window.addEventListener('resize', size);
+  size();
+
+  // three soft blobs in the Prism colours drifting and swelling on the beat
+  const blobs = [
+    {c:'255,25,7',   fx:.32, fy:.50, sx:.9,  sy:1.3, ph:0},
+    {c:'103,21,144', fx:.52, fy:.55, sx:1.2, sy:.8,  ph:2.1},
+    {c:'0,14,167',   fx:.70, fy:.45, sx:.7,  sy:1.1, ph:4.0}
+  ];
+  function frame(t){
+    if(!st.isConnected){ cancelAnimationFrame(raf); io.disconnect(); if(ro) ro.disconnect(); return; }
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(.05, (t - last) / 1000); last = t;
+    const overlay = document.getElementById('project');
+    if(!visible || document.hidden || (overlay && !overlay.classList.contains('open'))) return;
+    const k = (t - t0) / 1000;
+    if(!dragging && !connected){             // the loose plug swings back to where it hangs
+      const r0 = rest(); r0.x += Math.sin(k * 1.3) * 5; r0.y += Math.cos(k * 1.1) * 3;
+      end.vx += (r0.x - end.x) * 40 * dt; end.vy += (r0.y - end.y) * 40 * dt;
+      end.vx *= Math.pow(.02, dt); end.vy *= Math.pow(.02, dt);
+      end.x += end.vx * dt; end.y += end.vy * dt;
+    }
+    const z = bez(a, end);
+    cable.setAttribute('d', z.d);
+    plugG.innerHTML = plugFx(end, z.c2);
+
+    level += ((connected ? 1 : 0) - level) * Math.min(1, dt * 3);
+    const beat = reduce ? 0 : Math.pow(Math.max(0, Math.sin(k * Math.PI * 2)), 10);   // 120 bpm
+    st.style.setProperty('--beat', (beat * level).toFixed(3));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = '#0B0505'; ctx.fillRect(0, 0, W, H);
+    if(level > .01){
+      ctx.globalCompositeOperation = 'lighter';
+      blobs.forEach((o, i)=>{
+        const x = W * (o.fx + Math.sin(k * .35 * o.sx + o.ph) * .09);
+        const y = H * (o.fy + Math.cos(k * .3 * o.sy + o.ph) * .14);
+        const r = Math.min(W, H * 1.6) * (.34 + .07 * Math.sin(k * .8 + i) + .09 * beat);
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, `rgba(${o.c},${.9 * level})`);
+        g.addColorStop(1, `rgba(${o.c},0)`);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      });
+    }
+  }
+  raf = requestAnimationFrame(frame);
+}
+
 </script>
 </body>
 </html>
