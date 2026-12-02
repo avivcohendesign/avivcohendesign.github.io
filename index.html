@@ -189,6 +189,7 @@
     box-shadow:0 8px 22px rgba(0,0,0,.25);transform-origin:50% 100%;
     transform:translateX(-50%) rotate(var(--r)) translateY(var(--y));transition:transform .6s var(--ease)}
   .wid-stack img.plain{width:100%;object-fit:contain;border-radius:0;box-shadow:none;filter:drop-shadow(0 10px 16px rgba(29,74,54,.22))}
+  .wid-stack img.shot3{width:40%;object-fit:contain;border-radius:0;box-shadow:none;filter:drop-shadow(0 10px 16px rgba(29,74,54,.28))}
   .wid-stack img.shot{width:54%;object-fit:contain;border-radius:0;box-shadow:none;filter:drop-shadow(0 10px 16px rgba(29,74,54,.28))}
   .wid-card:hover .wid-stack img{transform:translateX(calc(-50% + var(--x))) rotate(var(--r2)) translateY(calc(var(--y) - 14px))}
   .wid-pills{display:flex;flex-wrap:wrap;gap:.4rem}
@@ -327,6 +328,14 @@
     transform:translateY(16px) rotate(-3deg) scale(.9);transition:opacity .35s var(--ease), transform .25s var(--ease);
     filter:drop-shadow(10px 26px 32px rgba(20,20,25,.35))}
   .work-preview.show{opacity:1;transform:translateY(0) rotate(-3deg) scale(1)}
+  .work-preview-mac{display:block;width:min(12vw,165px);height:auto;filter:drop-shadow(10px 26px 32px rgba(20,20,25,.35));transform:translateY(16px) rotate(4deg) scale(.9)}
+  .work-preview-mac.show{transform:translateY(0) rotate(4deg) scale(1)}
+  .work-preview-mac{overflow:hidden;border-radius:14.6% / 7%}
+  .work-preview-mac video{display:block;width:100%;height:auto;background:none}
+  .work-preview-hat{width:min(22vw,300px);height:min(22vw,280px);filter:none;transform:translateY(16px) scale(.9)}
+  .work-preview-hat.show{transform:translateY(0) scale(1)}
+  .work-preview-hat .hat3d-stage{aspect-ratio:auto;height:100%}
+  .work-preview-hat .hat3d-shadow{top:70%;height:10%}
   @media(max-width:880px){
     .work-preview{display:none}
     .work-cat{width:110px;font-size:.72rem}
@@ -440,6 +449,8 @@
   .proj-layout{display:grid;grid-template-columns:minmax(220px,0.8fr) 1.8fr;
     grid-template-rows:1fr;grid-template-areas:"left right";gap:3rem;
     flex:1;min-height:0}
+  .proj-layout.wide-left{grid-template-columns:minmax(250px,0.95fr) 1.8fr}
+  .proj-layout.wide-left .proj-desc p{max-width:41ch}
   .proj-layout.archive-mode{grid-template-columns:1fr;grid-template-rows:1fr auto;grid-template-areas:"right" "next"}
   .proj-layout.archive-mode .proj-left-col{grid-area:next}
   .proj-layout.archive-mode .proj-left{display:none}
@@ -489,7 +500,8 @@
   .hat3d-stage.ready .hat3d-poster{opacity:0}
   .hat3d-stage .hat3d-shadow{position:absolute;left:50%;top:75%;width:50%;height:9%;transform:translateX(-50%);border-radius:50%;
     background:radial-gradient(ellipse,rgba(40,30,20,.22),transparent 70%);filter:blur(6px);pointer-events:none}
-  .hero-phones{display:flex;justify-content:center;align-items:flex-start;gap:1.6rem}
+  #pMidText{white-space:pre-line}
+  .hero-phones{display:flex;justify-content:center;align-items:flex-start;gap:1.6rem;margin-top:3rem}
   .hero-phones video{display:block;width:auto !important;max-width:46%;max-height:72vh;aspect-ratio:auto !important;height:auto}
   /* Prism: patch gadget, drawn in Prism's own cable language */
   .patch-stage{position:relative;width:100%;height:min(46vh,42vw);min-height:260px;border-radius:18px;overflow:hidden;
@@ -512,6 +524,17 @@
   .patch-hint{position:absolute;left:0;right:0;bottom:1.1rem;text-align:center;color:rgba(255,255,255,.6);font-family:'REM',var(--body);
     font-size:.8rem;z-index:2;pointer-events:none;padding:0 1rem}
   @media(max-width:880px){.patch-node{font-size:.78rem;padding:.75rem 1rem}.patch-node.src{left:5%}.patch-node.dst{right:5%}}
+  /* a short text section between the images (e.g. "The Challenge") */
+  .proj-textblock-p{font-family:var(--body);font-size:1.02rem;line-height:1.65;color:var(--ink);max-width:none;margin:0}
+  .proj-dark-accent .proj-textblock-p{color:#1D4A36}
+  .proj-row-text{margin:-.4rem 0 .4rem}
+  .proj-textpoints{display:flex;flex-direction:column;gap:1rem;margin-top:1.1rem;max-width:none}
+  .proj-textpoints p{font-family:var(--body);font-size:1.02rem;line-height:1.65;color:var(--ink);margin:0}
+  .proj-dark-accent .proj-textpoints p{color:#1D4A36}
+  .proj-textpoints strong{font-weight:600}
+  .proj-textimgs{display:flex;gap:1.2rem;align-items:stretch;margin-top:1.6rem}
+  .proj-textimgs img{display:block;width:100%;height:auto;min-width:0}
+  @media(max-width:700px){.proj-textimgs{flex-direction:column}}
   .proj-img{width:100%;border-radius:0;position:relative;overflow:hidden;flex:none}
   .proj-img.grad{min-height:280px;background-size:cover;background-position:center}
   .proj-img img,.proj-img video{display:block;width:100%;height:auto;
@@ -633,6 +656,15 @@
   .proj-right .reveal.in .proj-img img,.proj-right .reveal.in .proj-img video,
   .proj-right .reveal.in.proj-img img,.proj-right .reveal.in.proj-img video{scale:1}
   .proj-big-stack{display:flex;flex-direction:column;gap:1.6rem;width:100%}
+  /* sticker roller under the collage: endless slow marquee, pauses on hover */
+  .sticker-roll{overflow:hidden;width:100%;margin-top:2.2rem;padding:1rem 0;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .sr-track{display:flex;align-items:center;gap:2rem;width:max-content;animation:srRoll 70s linear infinite}
+  .sticker-roll:hover .sr-track{animation-play-state:paused}
+  .sr-track img{flex:none;height:clamp(84px,9vw,128px);width:auto;display:block;user-select:none;-webkit-user-drag:none;transition:transform .35s var(--ease)}
+  .sr-track img:hover{transform:scale(1.12) rotate(-4deg)}
+  @keyframes srRoll{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.sr-track{animation:none}}
   /* moodboard collage: separate pictures placed on a board; hovering one lifts it above the rest */
   .moodboard{position:relative;width:100%}
   .moodboard img{position:absolute;display:block;height:auto;cursor:pointer;transform-origin:center;
@@ -962,6 +994,8 @@
       </div>
     </section>
     <img class="work-preview" id="workPreview" alt="">
+    <div class="work-preview work-preview-hat" id="workPreviewHat" aria-hidden="true"></div>
+    <div class="work-preview work-preview-mac" id="workPreviewMac" aria-hidden="true"><video muted loop playsinline preload="none"></video><video muted loop playsinline preload="none"></video></div>
 
     <!-- CONTACT -->
     <section class="section" id="contact">
@@ -1016,6 +1050,7 @@
             <div class="proj-head"><h1 id="pTitle"></h1><div class="cat-row"><div class="cat" id="pCat"></div><div class="proj-palette" id="pPalette"></div></div></div>
             <div class="proj-desc" id="pDesc"></div>
             <a class="site-link" id="pSiteLink" target="_blank" rel="noopener">View full site &rarr;</a>
+            <a class="site-link" id="pSiteLink2" target="_blank" rel="noopener"></a>
           </div>
           <div class="proj-next-wrap">
             <div class="next" id="next"><span class="lbl">Next project</span><span class="nm" id="pNext"></span></div>
@@ -1023,12 +1058,14 @@
         </div>
         <div class="proj-right">
           <div class="proj-media" id="pTopWrap" style="display:none"><div class="proj-caption" id="pTopCap"></div><div class="proj-img hat3d-host" id="pTopHost"></div></div>
-          <div class="proj-media" id="pHeroWrap"><div class="proj-caption" id="pHeroCap"></div><div class="proj-img" id="pHero"></div></div>
+          <div class="proj-media" id="pHeroWrap"><div class="proj-caption" id="pHeroCap"></div><p class="proj-textblock-p" id="pHeroText" style="display:none"></p><div class="proj-subcap" id="pHeroSub" style="display:none"></div><div class="proj-img" id="pHero"></div></div>
+          <div class="proj-media proj-textblock" id="pMidWrap" style="display:none"><div class="proj-caption" id="pMidCap"></div><p class="proj-textblock-p" id="pMidText"></p><div class="proj-img" id="pMidMedia" style="display:none"></div></div>
           <div class="proj-media" id="pFeatureWrap"><div class="proj-caption" id="pFeatureCap"></div><div class="proj-feature-row" id="pFeatureRow"><div class="proj-feature-left"><div class="proj-img proj-feature-main" id="pFeatureMain"></div><div class="proj-feature-extra" id="pFeatureExtra"></div></div><div class="proj-feature-side" id="pFeatureSide"></div></div></div>
           <div class="proj-caption" id="pRowCap"></div>
+          <p class="proj-textblock-p proj-row-text" id="pRowText" style="display:none"></p>
           <div class="proj-row" id="pRow">
-            <div class="proj-media"><div class="proj-caption" id="pCap1"></div><div class="proj-img" id="pg1"></div></div>
-            <div class="proj-media"><div class="proj-caption" id="pCap2"></div><div class="proj-img" id="pg2"></div></div>
+            <div class="proj-media"><div class="proj-caption" id="pCap1"></div><p class="proj-textblock-p" id="pCap1Text" style="display:none"></p><div class="proj-img" id="pg1"></div></div>
+            <div class="proj-media"><div class="proj-caption" id="pCap2"></div><p class="proj-textblock-p" id="pCap2Text" style="display:none"></p><div class="proj-img" id="pg2"></div></div>
             <div class="proj-media"><div class="proj-caption" id="pCap3"></div><div class="proj-img" id="pg3"></div></div>
           </div>
           <div class="proj-row" id="pRow2">
@@ -1041,11 +1078,12 @@
             <div class="proj-media"><div class="proj-caption" id="pCap8"></div><div class="proj-img" id="pg8"></div></div>
             <div class="proj-media"><div class="proj-caption" id="pCap9"></div><div class="proj-img" id="pg9"></div></div>
           </div>
-          <div class="proj-media" id="pBigWrap"><div class="proj-caption" id="pBigCap"></div><div class="proj-big-stack" id="pBigStack"></div><div class="proj-color-strip" id="pColorStrip"></div></div>
-          <div class="proj-media" id="pStripWrap"><div class="proj-caption" id="pStripCap"></div><img class="proj-strip-logo" id="pStripLogo" alt=""><div class="proj-strip" id="pStrip"></div></div>
+          <div class="proj-media proj-textblock" id="pAfterWrap" style="display:none"><div class="proj-caption" id="pAfterCap"></div><div id="pAfterBody"></div></div>
+          <div class="proj-media" id="pBigWrap"><div class="proj-caption" id="pBigCap"></div><p class="proj-textblock-p" id="pBigText" style="display:none"></p><div class="proj-big-stack" id="pBigStack"></div><div class="proj-color-strip" id="pColorStrip"></div></div>
+          <div class="proj-media" id="pStripWrap"><div class="proj-caption" id="pStripCap"></div><div id="pStripText"></div><img class="proj-strip-logo" id="pStripLogo" alt=""><div class="proj-strip" id="pStrip"></div></div>
           <div class="proj-media" id="pProcessWrap"><div class="proj-caption" id="pProcessCap"></div><div class="proj-bts-row" id="pBts"></div><div class="proj-process" id="pProcess"></div></div>
           <div class="proj-media" id="pPitchWrap"><div class="proj-caption" id="pPitchCap"></div><div class="proj-pitch-strip" id="pPitchStrip"></div></div>
-          <div class="proj-media" id="pBottomWrap" style="display:none"><div class="proj-caption" id="pBottomCap"></div><div class="proj-img" id="pBottomHost"></div></div>
+          <div class="proj-media" id="pBottomWrap" style="display:none"><div class="proj-caption" id="pBottomCap"></div><div id="pBottomBody"></div><div class="proj-img" id="pBottomHost"></div></div>
           <div class="archive-grid" id="archiveGrid"></div>
         </div>
       </div>
@@ -1272,16 +1310,18 @@ function openProject(id, list){
   document.getElementById('pPalette').innerHTML = [p.c1,p.c2,p.c3,p.c4,p.c5,p.c6,p.c7].filter(Boolean)
     .map(c=>`<span style="background:${c}" data-color="${c}"></span>`).join('');
   document.getElementById('pDesc').innerHTML = `<p class="lead">${p.lead}</p>` + p.body.map(t=>`<p>${t}</p>`).join('')
-    + (p.client ? `<p><strong>${p.client}</strong> &middot; ${p.role} &middot; ${p.year} &middot; ${p.tools}</p>` : '');
+    + (p.client ? `<p><strong>${p.client}</strong>${[p.role, p.year, p.tools].filter(Boolean).map(x=>' &middot; ' + x).join('')}</p>` : '');
   const siteLinkEl = document.getElementById('pSiteLink');
-  if(p.siteLink){
-    siteLinkEl.href = p.siteLink;
-    siteLinkEl.style.display = 'inline-flex';
-  } else {
-    siteLinkEl.style.display = 'none';
-  }
+  const siteLinkEl2 = document.getElementById('pSiteLink2');
+  const links = p.siteLinks || (p.siteLink ? [[p.siteLink, 'View full site']] : []);
+  [siteLinkEl, siteLinkEl2].forEach((el, k)=>{
+    const l = links[k];
+    if(l){ el.href = l[0]; el.innerHTML = l[1] + ' &rarr;'; el.style.display = 'inline-flex'; }
+    else { el.style.display = 'none'; }
+  });
   const archiveGridEl = document.getElementById('archiveGrid');
   document.getElementById('pLayout').classList.toggle('archive-mode', !!p.isArchive);
+  document.getElementById('pLayout').classList.toggle('wide-left', !!p.wideLeft);
   if(p.isArchive){
     archiveGridEl.style.display = 'flex';
     archiveGridEl.innerHTML = '<div class="archive-divider"></div>' + (p.archiveImages||[]).map(group=>
@@ -1310,9 +1350,19 @@ function openProject(id, list){
     heroEl.style.background = 'none';
     const heroVideoStyle = p.heroVideoCompact ? ' style="max-height:72vh;width:auto;margin:0 auto"' : '';
     const heroVid = `<video src="${p.heroVideo}" poster="${p.heroVideoPoster||p.img||''}" autoplay muted loop playsinline${p.heroMacbook ? '' : heroVideoStyle}></video>`;
-    heroEl.innerHTML = p.heroMacbook
+    const heroMain = p.heroMacbook
       ? `<div class="macbook"><div class="mb-lid"><div class="mb-screen">${heroVid}</div></div><div class="mb-base"></div></div>`
-      : heroVid
+      : heroVid;
+    // heroExtra: one more recording in the same section (e.g. Kodo's mobile app flow); heroExtra.first puts it above the main one
+    const heroExtraHtml = p.heroExtra
+      ? (p.heroExtra.caption ? `<div class="proj-subcap" style="margin:${p.heroExtra.first ? '0' : '2.2rem'} 0 1.2rem">${p.heroExtra.caption}</div>` : '')
+        + (p.heroExtra.src2
+          // two phone recordings standing side by side
+          ? `<div class="hero-phones" style="margin-bottom:${p.heroExtra.first ? '2.6rem' : '0'}"><video src="${p.heroExtra.src}" autoplay muted loop playsinline></video><video src="${p.heroExtra.src2}" autoplay muted loop playsinline></video></div>`
+          : `<video src="${p.heroExtra.src}" autoplay muted loop playsinline style="display:block;max-height:72vh;width:auto;max-width:100%;aspect-ratio:auto;margin:0 auto${p.heroExtra.first ? ' 2.6rem' : ''}"></video>`)
+      : '';
+    const mainLabel = p.heroExtra && p.heroExtra.first && p.heroSub ? `<div class="proj-subcap" style="margin:0 0 1.2rem">${p.heroSub}</div>` : '';
+    heroEl.innerHTML = (p.heroExtra && p.heroExtra.first ? heroExtraHtml + mainLabel + heroMain : heroMain + heroExtraHtml)
       + (p.heroVideo2 && !p.heroVideoSide ? `<video src="${p.heroVideo2}" autoplay muted loop playsinline style="display:block;width:100%;aspect-ratio:auto;margin-top:1.2rem"></video>` : '');
     // heroVideoSide: a second phone recording stands next to the first one
     if(p.heroVideo2 && p.heroVideoSide){
@@ -1333,10 +1383,55 @@ function openProject(id, list){
     setProjImg(heroEl, p.img, thumb(p), p.title);
   }
   setCaption('pHeroCap', p.heroCaption);
+  const cap2Text = document.getElementById('pCap2Text');
+  cap2Text.textContent = p.img2Text || ''; cap2Text.style.display = p.img2Text ? '' : 'none';
+  const cap1Text = document.getElementById('pCap1Text');
+  cap1Text.textContent = p.img1Text || ''; cap1Text.style.display = p.img1Text ? '' : 'none';
+  const heroTextEl = document.getElementById('pHeroText'), heroSubEl = document.getElementById('pHeroSub');
+  heroTextEl.textContent = p.heroText || ''; heroTextEl.style.display = p.heroText ? '' : 'none';
+  heroSubEl.textContent = p.heroSub || ''; heroSubEl.style.display = (p.heroSub && !(p.heroExtra && p.heroExtra.first)) ? '' : 'none';   // with the extra first, the label moves down next to its own video
+  const bigTextEl = document.getElementById('pBigText');
+  bigTextEl.textContent = p.bigText || ''; bigTextEl.style.display = p.bigText ? '' : 'none';
+  // a text section after the image rows: intro + short labelled points (e.g. "Visual Language")
+  const afterWrap = document.getElementById('pAfterWrap');
+  if(p.textAfter){
+    const esc = t=> String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    afterWrap.style.display = '';
+    setCaption('pAfterCap', p.textAfter.title || '');
+    document.getElementById('pAfterBody').innerHTML = (p.textAfter.intro ? `<p class="proj-textblock-p">${esc(p.textAfter.intro)}</p>` : '')
+      + (p.textAfter.points ? `<div class="proj-textpoints">${p.textAfter.points.map(([h, t])=>`<p><strong>${esc(h)}:</strong> ${esc(t)}</p>`).join('')}</div>` : '')
+      // images under the text, side by side at the same height (each takes width in proportion to its shape)
+      + (p.textAfter.images ? `<div class="proj-textimgs">${p.textAfter.images.map(([src, ratio])=>`<div style="flex:${ratio} 1 0;min-width:0"><img src="${src}" alt="${esc(p.title)}" loading="lazy"></div>`).join('')}</div>` : '');
+  } else { afterWrap.style.display = 'none'; }
+  const rowTextEl = document.getElementById('pRowText');
+  rowTextEl.textContent = p.rowText || ''; rowTextEl.style.display = p.rowText ? '' : 'none';
+  const midWrap = document.getElementById('pMidWrap');
+  if(p.midText){ midWrap.style.display = ''; setCaption('pMidCap', p.midText.title || ''); document.getElementById('pMidText').textContent = p.midText.text || ''; }
+  else { midWrap.style.display = 'none'; }
+  // the text section normally follows the hero; midFirst puts it at the very top of the page instead
+  const heroWrapEl = document.getElementById('pHeroWrap');
+  if(p.midFirst) heroWrapEl.parentNode.insertBefore(midWrap, heroWrapEl);
+  else heroWrapEl.after(midWrap);
+  const midMedia = document.getElementById('pMidMedia');
+  if(p.midText && p.midText.media){
+    midMedia.style.display = '';
+    midMedia.innerHTML = /\.(mp4|mov|webm)$/i.test(p.midText.media)
+      ? `<video src="${p.midText.media}" autoplay muted loop playsinline></video>` : `<img src="${p.midText.media}" alt="${p.title}">`;
+  } else { midMedia.style.display = 'none'; midMedia.innerHTML = ''; }
+  // mediaFirst: the video/image sits above the section's title and text
+  if(p.midText && p.midText.mediaFirst) midWrap.insertBefore(midMedia, midWrap.firstChild);
+  else midWrap.appendChild(midMedia);
   // Prism's Sound -> Visual cable sits at the very bottom of the page
   const bottomWrap = document.getElementById('pBottomWrap'), bottomHost = document.getElementById('pBottomHost');
-  if(p.patch){ bottomWrap.style.display = ''; setCaption('pBottomCap', p.patch.caption || ''); mountPatch(bottomHost, p.patch); }
-  else { bottomWrap.style.display = 'none'; bottomHost.innerHTML = ''; }
+  const bottomBody = document.getElementById('pBottomBody');
+  if(p.patch){
+    bottomWrap.style.display = ''; setCaption('pBottomCap', p.patch.caption || ''); mountPatch(bottomHost, p.patch);
+    const esc = t=> String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    const tx = p.patch.text || {};
+    bottomBody.innerHTML = (tx.intro ? `<p class="proj-textblock-p">${esc(tx.intro)}</p>` : '')
+      + (tx.points ? `<div class="proj-textpoints">${tx.points.map(([h, t])=>`<p><strong>${esc(h)}:</strong> ${esc(t)}</p>`).join('')}</div>` : '')
+      + (tx.hint ? `<p class="proj-textblock-p" style="margin-top:1rem;font-style:italic">${esc(tx.hint)}</p>` : '');
+  } else { bottomWrap.style.display = 'none'; bottomHost.innerHTML = ''; bottomBody.innerHTML = ''; }
   const miniHat = document.getElementById('pMiniHat');
   if(p.hat3d && p.hat3dMini){ miniHat.classList.add('on'); mountHat3d(miniHat, p.hat3d, {roll:true, startAng:4.573}); }   /* small, just spins in place; opens with 'חולה עלייך' just right of centre */
   else { miniHat.classList.remove('on'); miniHat.innerHTML = ''; }
@@ -1449,7 +1544,7 @@ function openProject(id, list){
   const rowFrom = Number.isInteger(p.bigImgRowFrom) ? p.bigImgRowFrom : -1;
   // moodboard: a collage of separate pictures (positions are fractions of the board); each one reacts to hover
   const moodboardHtml = p.moodboard
-    ? `<div class="proj-subcap">${p.moodboard.caption||''}</div><div class="moodboard" style="aspect-ratio:${p.moodboard.aspect}">`
+    ? `${p.moodboard.caption ? `<div class="proj-subcap">${p.moodboard.caption}</div>` : ''}<div class="moodboard" style="aspect-ratio:${p.moodboard.aspect}">`
       + p.moodboard.items.map((it,k)=>`<img src="${p.moodboard.dir}${it[0]}" alt="" loading="lazy" style="left:${it[1]*100}%;top:${it[2]*100}%;width:${it[3]*100}%;z-index:${it[4]};--rot:${(k%2?1:-1)*(1+(k%3)*.6)}deg">`).join('')
       + `</div>`
     : '';
@@ -1458,6 +1553,11 @@ function openProject(id, list){
       + (p.bigImgRowCount ? bigImgs.slice(rowFrom + p.bigImgRowCount).map(bigTile).join('') : '')
     : bigImgs.map(bigTile).join(''))
     + moodboardHtml   // the moodboard comes after the big image(s), above the colour palette
+    // stickerRoll: a slow, endless strip of stickers under the collage (the list is doubled so the loop has no seam)
+    + (p.stickerRoll ? (()=>{
+        const row = Array.from({length: p.stickerRoll.count}, (_, k)=>`<img src="${p.stickerRoll.dir}st-${String(k+1).padStart(2,'0')}.webp" alt="" loading="lazy" draggable="false">`).join('');
+        return `<div class="sticker-roll" aria-hidden="true"><div class="sr-track">${row}${row}</div></div>`;
+      })() : '')
     // bigImgIconSheet: the Prism icon set (canvas tools + interface) as a dark labelled sheet
     + (p.bigImgIconSheet ? (()=>{
         const I = n => `projects/prism/icons/${n}.svg`;
@@ -1495,6 +1595,12 @@ function openProject(id, list){
   document.getElementById('pStripWrap').classList.toggle('wide', !!p.stripWide);
   stripEl.innerHTML = p.strip ? p.strip.map(src=>`<img src="${src}" alt="${p.title}">`).join('') : '';
   setCaption('pStripCap', p.strip ? p.stripCaption : '');
+  {
+    const st = p.stripText, el = document.getElementById('pStripText');
+    const esc = t=> String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    el.innerHTML = st ? (st.intro ? `<p class="proj-textblock-p">${esc(st.intro)}</p>` : '')
+      + (st.points ? `<div class="proj-textpoints">${st.points.map(([h, t])=>`<p><strong>${esc(h)}:</strong> ${esc(t)}</p>`).join('')}</div>` : '') : '';
+  }
   const stripLogoEl = document.getElementById('pStripLogo');
   if(p.strip && p.stripLogo){
     stripLogoEl.src = p.stripLogo;
@@ -1604,18 +1710,22 @@ document.addEventListener('keydown',(e)=>{
 
 /* ---------- MY WORKS PAGE (separate page, grid of 10) ---------- */
 const ALLWORKS_ALL = [
-  {title:'Prism', cat:'UI / UX', year:'2024', client:'Prism', role:'Product Design', tools:'Figma, Framer', patch:{caption:'Try it', from:'Sound', to:'Visual'}, c1:'#FF1907', c2:'#000EA7', c3:'#671590', c4:'#000000', c5:'#ffffff', ang:160, img:'prism.jpg', heroVideo:'prism-flow.mp4', heroVideoPoster:'prism-flow-poster.jpg', heroCaption:'Create vision Sketch',
-   img1:'prism-flow-copy.mp4', img1Caption:'Patch the Canvas', img2:'prism-flow-2.mp4', img2Caption:'Your DROP visual is ready',
-   bigImg:['prism-promo.mp4','prism-laptop.jpg'], bigImgCaption:'Visual Identity',
-   lead:'A tool for creating visual identity for music - a prototype built as a UI/UX studio project at Bezalel in partnership with Lightricks.',
-   body:['The idea: to let independent artists, with no budget, studio, or designer, turn a song into a moving visual - a vertical Spotify Canvas (9:16) that plays beneath the track, along with visuals for social media and live performances.','The conceptual core is “Album DNA”: each album gets a single, unified generative visual identity, and every song inherits its own variation from it - so all the tracks feel like one family without being identical. Living covers for every track.','The user experience is built around the metaphor of a modular synthesizer / patch cables: the user “connects cables” between different inputs - image, color, texture, mood, lyrics - into a canvas, and everything feeds into the visual.','Technically, it’s a single-file HTML application, with all media embedded as base64 and an iframe-based screen architecture.']},
-  {title:'Unfiled', cat:'', year:'', client:'', role:'', tools:'', c1:'#E8B4CB', c2:'#2B2A29', ang:140, img:'unfiled-unfiled-archive-map.jpg', heroImg:'unfiled-unfiled-home.jpg', heroCaption:'The archive',
+  {title:'Unfiled', wideLeft:true, siteLinks:[['#','View the archive'],['#','View the tool']], cat:'Speculative Interface \u2219 UI/UX', year:'', client:'', role:'', tools:'', c1:'#E8B4CB', c2:'#2B2A29', ang:140, midFirst:true,
+   midText:{title:'The Problem', text:'AI answers are built from data in which women are underrepresented, so the default they produce is often male. These gaps are hard to notice because the answer sounds confident and complete. The people who are affected can’t see what is missing, and nobody keeps a record of where it happens.\n\nOur goal: to make the absence visible. We want a person to see, in the moment they read an AI answer, what it leaves out, and we want the gaps to be documented in one place, so the pattern becomes clear and can’t be dismissed as a one-off mistake.',media:'unfiled-unfiled-hero.jpg', mediaFirst:true},
+   img:'unfiled-unfiled-index.jpg', heroImg:'unfiled-unfiled-home.jpg', heroCaption:'The Solution', heroText:'We designed two connected parts: an archive that documents the gaps, and an extension that surfaces them while you use the AI. The extension doesn’t rewrite the AI’s answer. It places the correction beside it, so you can compare what was said with what was left out. Seeing the original and the correction side by side is the point.',
    bigImg:['unfiled-unfiled-map.jpg','unfiled-unfiled-topics.jpg','unfiled-unfiled-folder.jpg','unfiled-unfiled-extension.jpg'],
    bigImgSubCaptions:['The map - kinds of gap','Inside the topics','A topic folder - Women inventors','The extension - Default, a fictional AI'],
    bigImgCaption:'Inside the archive',
-   lead:'Coming soon', body:[]},
-  {title:'Kodo', cat:'Visual Identity \u2219 UI/UX', year:'2026', client:'KODO', role:'Brand Identity, Packaging', tools:'Figma, Illustrator', c1:'#afd3e4', c2:'#6297d8', c3:'#f09035', c4:'#e4542d', c5:'#4da34e', c6:'#ee7cb1', c7:'#f0ebe0', ang:130, img:'kodo.jpg', heroMacbook:true, heroVideo:'kodo-desktop-flow.mp4', heroVideoPoster:'kodo-desktop-flow-poster.jpg', heroCaption:'The desktop building interface', img1:'kodo-flow-cropped.mp4', img1Compact:true, img1Caption:'The mobile onboarding flow', img2:'kodo.jpg', img2Caption:'The full Cyber Deck Creative Kit', img3:'kodo-hero.jpg',
-   strip:['kodo-icon-led.png','kodo-icon-network.png','kodo-icon-screen.png','kodo-icon-button.png','kodo-icon-pi1.png','kodo-icon-pi2.png','kodo-icon-wires.png'], stripCaption:'Branding', stripLogo:'kodo-group-57.png',
+   textAfter:{title:'How it works', points:[['The archive','The archive is organized by topic, from medicine and law to history, work and technology. Each topic holds the real AI answers we collected, the missing piece, and sources that back it up: articles, reports and original documents. Topics are grouped into kinds of gap, such as absence, historical erasure, male default, stereotype filling, dismissal, different answers and compounded gaps, where gender meets race, age or disability. You can open a topic like a folder and read it, or zoom out into one map where related topics sit close together and are connected across categories.'],['The tool','The tool is a browser extension that works beside a regular AI chat. When you ask a question the archive already covers, it flags the gap in the answer and shows what is missing and where it comes from, with a link to the topic in the archive. When the question isn’t covered, you can add it to the archive. The extension turns the archive from a place you visit into something that works at the moment the gap appears.']]},
+   lead:'Unfiled is a speculative interface that makes the gender gaps in AI answers visible, and fixable. When you ask an AI a question, the answer often reads as complete, but it quietly leaves women out: a heart attack described by male symptoms, a crash test dummy that is always a man, a history of invention with no inventors who are women. Unfiled does two things. It is an archive that collects these gaps topic by topic, with the real answers ChatGPT, Gemini and Meta AI gave and the sources that fill what they left out. And a tool that brings the archive back into the moment of asking, as an extension that sits next to the AI\u2019s answer and shows what it missed, without overwriting the answer itself. The result is an interface where the gap stops being a silence and becomes something you can see, read and trace to its source.', body:[]},
+  {title:'Kodo', workPreviewVideo:['kodo-kodo-flow-cropped.mp4?v=2'], cat:'Visual Identity \u2219 UI/UX', year:'2026', client:'KODO', role:'Brand Identity, Packaging', tools:'Figma, Illustrator', c1:'#afd3e4', c2:'#6297d8', c3:'#f09035', c4:'#e4542d', c5:'#4da34e', c6:'#ee7cb1', c7:'#f0ebe0', ang:130, midFirst:true,
+   midText:{title:'The Challenge', text:'Kids spend hours on screens every day - in 2021, tweens averaged about 5.5 hours and teens about 8.5 hours of entertainment screen use a day - yet almost all of that time is spent consuming, and only a small share goes to creating anything (Common Sense Media). Screens keep turning kids into users instead of makers, and keep them apart instead of together.', media:'kodo.jpg', mediaFirst:true},
+   img:'kodo-hero.jpg', heroMacbook:true, heroVideo:'kodo-desktop-flow-poster.jpg', heroVideoPoster:'kodo-flow-cropped.mp4', heroCaption:'The Solution', heroText:'With KODO, kids set up their own cyber decks and build their own games to play on them, returning a sense of agency and ownership over tech that we haven\u2019t had since the days of retro arcades. Our vision is for classrooms to be full of students swapping decks and comparing games so screens don\u2019t keep isolating us, but rather bring back creativity and community.', heroSub:'The desktop building interface', heroExtra:{src:'kodo-kodo-flow-cropped.mp4?v=2', src2:'kodo.jpg', first:true}, img2:'kodo-hero.jpg', img2Caption:'The full Cyber Deck Creative Kit', img2Text:'The kit takes KODO off the screen. Each kid designs their own cyber deck, from the cards to the box, so the game they build on the computer becomes something physical they can hold, show off, and swap with friends.',
+   strip:['kodo-icon-led.png','kodo-icon-network.png','kodo-icon-screen.png','kodo-icon-button.png','kodo-icon-pi1.png','kodo-icon-pi2.png','kodo-icon-wires.png'], stripCaption:'Visual Language', stripLogo:'kodo-group-57.png',
+   stripText:{intro:'KODO\u2019s visual language turns the hardware inside a cyber deck into friendly characters, so technology feels like a toy to build with rather than a black box.',
+     points:[['Building-Block Logo','The logo is made of four simple shapes - a pink flag, an orange circle, a green half-round and a blue circle - like blocks a child can stack, echoing the act of putting a deck together.'],
+       ['Components with Character','Each part of the kit - the LED, the screen, the wires, the Raspberry Pi, the network - is drawn as a little character with a face, so parts that might feel intimidating become companions.'],
+       ['A Warm, Playful Palette','Bold pink, orange, green and blue on a warm cream background keep everything bright and approachable, closer to a classroom toy than to a gadget.']]},
    processCaption:'Behind the scenes - the process',
    btsImages:['kodo-prototype-1.jpg','kodo-prototype-2.jpg','kodo-prototype-3.jpg'],
    /* hidden for now - rename back to processPairs to show the photo → illustration pairs again */
@@ -1630,27 +1740,54 @@ const ALLWORKS_ALL = [
    pitchCaption:'Pitch',
    pitchSlides:['pitch-1.jpg','pitch-2.jpg','pitch-3.jpg','pitch-4.jpg','pitch-5.jpg','pitch-6.jpg','pitch-7.jpg','pitch-8.jpg','pitch-9.jpg','pitch-10.jpg','pitch-11.jpg','pitch-12.jpg','pitch-13.jpg','pitch-14.jpg','pitch-15.jpg','pitch-16.jpg','pitch-17.jpg','pitch-18.jpg','pitch-19.jpg','pitch-20.jpg','pitch-21.jpg'],
    lead:'Meet KODO! Where Montessori principles meet the vibecoding and cyber decks of today. Instead of raising more iPad kids, we believe the next generation will be one of creators and visionaries: with the right tools, of course.',
-   body:['With KODO, kids set up their own cyber decks and build their own games to play on them, returning a sense of agency and ownership over tech that we haven\u2019t had since the days of retro arcades.','Our vision is for classrooms to be full of students swapping decks and comparing games so screens don\u2019t keep isolating us, but rather bring back creativity and community.']},
-  {title:'Maskit.code', cat:'Speculative Branding', year:'2024', client:'Maskit.code', role:'Brand Identity, Web Design', tools:'Figma, Illustrator', c1:'#ffffff', c2:'#1c1c1c', ang:140, siteLink:'maskit-site-final.html',
-   img:'maskit-cotton.jpg', heroVideo:'maskit-code-flow.mp4', heroVideo2:'maskit-code-site-2.mp4', heroCaption:'The site',
-   featureMain:'maskit-code-brandbook.mp4', featureMainCompact:true, featureExtra:'maskit-feature-extra.jpg',
+   body:['KODO is a Cyber Deck Creative Kit and a game-building interface: kids assemble their own small computer, then create games for it by typing or saying what they want, with an AI helper, Vibey, explaining each step.','The project covers the whole brand - the visual identity, the packaging, the illustrated parts of the kit and the interface kids build with.']},
+  {title:'Maskit.code', indexImg:'maskit-img-48.png', cat:'Speculative Branding', year:'2024', client:'Maskit.code', role:'Brand Identity, Web Design', tools:'Figma, Illustrator', c1:'#ffffff', c2:'#1c1c1c', ang:140, siteLink:'maskit-site-final.html', midFirst:true,
+   midText:{title:'The Challenge', text:'Maskit is a historic fashion house, built on fabric, craft and the feel of a garment in the hand. But more of life is moving onto screens, and physical things are turning into pixels. What happens to a brand made of materiality when the physical world disappears completely?',media:'maskit-code-detail.mp4', mediaFirst:true},
+   img:'maskit-cotton.jpg', heroVideo:'maskit-code-flow.mp4', heroVideo2:'maskit-code-site-2.mp4', heroCaption:'The Solution', heroText:'In this future, Maskit becomes a marketplace for virtual assets. The historical garments no longer exist in physical form; they are sold as incredibly detailed text prompts. Through words and code, the brand keeps the haute couture, luxury and exclusivity that defined it.', heroSub:'The site',
+   featureMain:'maskit-code-brandbook.mp4', featureMainCompact:true, featureExtra:'maskit-code-Screenshot-2026-10-25-at-17.50.15.png',
    featureSide:['maskit-brandbook-1.png','maskit-brandbook-2.png','maskit-brandbook-3.png'],
-   featureCaption:'The brand book',
-   img1:'maskit-code-detail.mp4', img1Compact:true,
+   featureCaption:'Visual Language',
    lead:'The project presents a speculative future scenario in which tangibility has completely vanished, and the world exists exclusively within a digital realm.',
-   body:['In this reality, the historic brand “Maskit” undergoes a transformation, serving as a marketplace for virtual assets. The historical garments no longer exist in physical form; instead, they are sold as incredibly detailed text prompts.','Through words and code, Maskit preserves the haute couture, luxury, and exclusivity that characterized the original brand.','Within the void of the virtual world, the “New Maskit” yearns for and echoes materiality. It seeks a way back to the physical world, doing so by integrating visual and conceptual elements from the realms of print, craft, and manual making, acting as a bridge that connects the digital with the human.']},
-  {title:'Milon Hai', cat:'Visual Identity \u2219 UI/UX \u2219 Branding', year:'2026', client:'Milon Hai', role:'Pattern Design, Merch', tools:'Illustrator, Photoshop', c1:'#ED0560', c2:'#FFDB5A', c3:'#2A52BE', c4:'#005F10', c5:'#F9C4D3', c6:'#EE4C01', ang:135, img:'milon-hai.jpg', heroVideo:'milon-hai-flow.mp4', heroVideoPoster:'milon-hai-flow-poster.jpg', heroVideoCompact:true, heroVideo2:'milon-hai-milon-hai-flow-2.mp4?v=2', heroVideoSide:true, heroCaption:'app flow', img1:'milon-hai-landing-flow-v2.mp4', img1Compact:true, img1Caption:'landing page',
-   moodboard:{dir:'milon-hai-moodboard/', aspect:5199/3152, caption:'Mood Board', items:[["x-pavement.webp",0.1215,0.298,0.173,1],["x-lollipop.webp",0.705,0.358,0.143,2],["x-beach.webp",0.848,0.273,0.152,3],["m26.webp",0.2955,0.0387,0.2424,4],["m00.webp",0.1407,0.6471,0.2481,5],["m27.webp",0.0516,-0.0001,0.1473,6],["m19.webp",0.5401,0.0387,0.1646,7],["m22.webp",0.7728,0.5644,0.1506,8],["m21.webp",0.7078,0.0661,0.1582,9],["m11.webp",0.2218,0.4885,0.1883,10],["m23.webp",0.0615,0.6496,0.1438,11],["m02.webp",0.5988,0.4002,0.1058,12],["m24.webp",0.3668,0.8359,0.1484,13],["m28.webp",0.201,0.0589,0.1023,14],["m17.webp",0.5099,0.6175,0.1666,15],["m10.webp",0.4874,0.4269,0.1119,16],["m05.webp",0.0717,0.5029,0.1124,17],["m20.webp",0.6015,0.8234,0.123,18],["m08.webp",0.0,0.3302,0.1205,19],["m25.webp",0.3826,0.5983,0.1303,20],["m07.webp",0.281,0.4123,0.1301,21],["m06.webp",0.6764,0.71,0.096,22],["m14.webp",0.5293,0.7659,0.1236,23],["m04.webp",0.7046,0.5648,0.0907,24],["m09.webp",0.3983,0.4123,0.0883,25],["m18.webp",0.1738,0.4854,0.0784,26],["m13.webp",0.6373,0.7658,0.1201,27],["m15.webp",0.5098,0.8551,0.1144,28],["m16.webp",0.3983,0.7512,0.1254,29],["m01.webp",0.0786,0.196,0.1192,30],["m03.webp",0.7157,0.8461,0.0713,31],["m12.webp",0.6545,0.633,0.0856,32]]}, // [file, left, top, width (fractions of the board), z-index]
-   bigImgCaption:'Branding', hat3dMini:true,
+   body:['Within the void of the virtual world, the “New Maskit” yearns for and echoes materiality. It seeks a way back to the physical world, doing so by integrating visual and conceptual elements from the realms of print, craft, and manual making, acting as a bridge that connects the digital with the human.']},
+  {title:'Prism', cat:'UI / UX', year:'2024', client:'Prism', role:'Product Design', tools:'', patch:{caption:'Visual Language', from:'Sound', to:'Visual', text:{
+     intro:'The visual language translates the world of analog studio gear into a digital interface. Instead of menus and forms, Prism borrows the physical gestures of a musician\u2019s setup:',
+     points:[['Patch Cables','Every connection is a white cable with a metal jack plug. Dragging a cable from one input to another is how users build their visual, so the act of creating feels like wiring a modular synthesizer.'],
+       ['Glass on Dark','Frosted glass cards float over a near-black stage, keeping the focus on the colorful visuals and making the interface feel like a dimly lit studio at night.'],
+       ['Color as Sound','The palette of red, deep blue and purple glows, pulses and blends like light reacting to music, so color always feels alive and connected to the track.']],
+     hint:'Try it: drag the cable from Sound into Visual.'}}, c1:'#FF1907', c2:'#000EA7', c3:'#671590', c4:'#000000', c5:'#ffffff', ang:160, img:'prism-prism-laptop.png?v=3', heroVideo:'prism-flow.mp4', heroVideoPoster:'prism-flow-poster.jpg', heroCaption:'The Solution', heroText:'Prism lets them turn a song into a moving visual on their own.',
+   midFirst:true,
+   midText:{title:'The Challenge', text:'Independent artists often have no budget, studio, or designer - yet every song needs a moving visual. On Spotify, adding a high-quality Canvas (the looping video behind a track) has increased streams by up to 120% and saves by up to 114% (Spotify for Artists). Without one, a release competes with nothing more than a still cover. And promotion is already a loss for most: 75% of self-releasing musicians who pay for promotion don\u2019t earn that money back.', media:'prism-promo.mp4', mediaFirst:true},
+   img1:'prism-flow-copy.mp4', img1Text:'The user experience is built around the metaphor of a modular synthesizer / patch cables: the user \u201Cconnects cables\u201D between different inputs - image, color, texture, mood, lyrics - into a canvas, and everything feeds into the visual.', img2:'prism-flow-2.mp4', img2Caption:'Your DROP visual is ready', img2Text:'The conceptual core is \u201CAlbum DNA\u201D: each album gets a single, unified generative visual identity, and every song inherits its own variation from it - so all the tracks feel like one family without being identical. Living covers for every track.',
+   lead:'A tool for creating visual identity for music - a prototype built as a UI/UX studio project at Bezalel in partnership with Lightricks.',
+   body:['It gives independent artists a way to turn their songs into moving visuals - Spotify Canvas loops, social media content and visuals for live shows - without a budget, a studio or a designer.',
+     'Each album gets one generative visual identity, its \u201CAlbum DNA\u201D, and every track grows its own variation from it. Users shape the look by patching cables between inputs such as image, color, texture, mood and lyrics, the way a musician wires a synthesizer.']},
+  {title:'Milon Hai', cat:'Visual Identity \u2219 UI/UX \u2219 Branding', year:'2026', client:'Milon Hai', role:'Pattern Design, Merch', tools:'Illustrator, Photoshop', c1:'#ED0560', c2:'#FFDB5A', c3:'#2A52BE', c4:'#005F10', c5:'#F9C4D3', c6:'#EE4C01', ang:135, midFirst:true, midText:{title:'The Challenge', text:'Moving to a new country takes more than learning the language. Slang, tone and humor carry the culture, and Hebrew slang changes from the street to the office to the group chat. Yet dictionaries and translation apps only translate words and leave out the context. New immigrants in Israel can learn what a word means and still not know how it sounds, who says it, or when it is right to say it. So they stay a step outside everyday conversations, and the cultural gap shows up in small moments at work, with neighbors and with friends. There are no tools built to teach the local street, only the words themselves.', media:'milon-hai.jpg', mediaFirst:true}, img:'milon-hai-flow.mp4', heroVideo:'milon-hai-flow-poster.jpg', heroVideoPoster:'milon-hai-landing-flow-v2.mp4', heroVideoCompact:true, heroVideo2:'milon-hai-milon-hai-flow-2.mp4?v=2', heroVideoSide:true, heroCaption:'The Solution', heroText:'Milon Hai is an app that works as a social and experiential platform, letting users \u2018collect\u2019 the Israeli street, from coffee shop slang to workplace expressions. It goes beyond literal translation and gives the full cultural context: the tone, the humor, and the situations in which each word fits.', heroSub:'The app flow',
+   moodboard:{dir:'milon-hai-moodboard/', aspect:5199/3152, caption:'', items:[["x-pavement.webp",0.1215,0.298,0.173,1],["x-lollipop.webp",0.705,0.358,0.143,2],["x-beach.webp",0.848,0.273,0.152,3],["m26.webp",0.2955,0.0387,0.2424,4],["m00.webp",0.1407,0.6471,0.2481,5],["m27.webp",0.0516,-0.0001,0.1473,6],["m19.webp",0.5401,0.0387,0.1646,7],["m22.webp",0.7728,0.5644,0.1506,8],["m21.webp",0.7078,0.0661,0.1582,9],["m11.webp",0.2218,0.4885,0.1883,10],["m23.webp",0.0615,0.6496,0.1438,11],["m02.webp",0.5988,0.4002,0.1058,12],["m24.webp",0.3668,0.8359,0.1484,13],["m28.webp",0.201,0.0589,0.1023,14],["m17.webp",0.5099,0.6175,0.1666,15],["m10.webp",0.4874,0.4269,0.1119,16],["m05.webp",0.0717,0.5029,0.1124,17],["m20.webp",0.6015,0.8234,0.123,18],["m08.webp",0.0,0.3302,0.1205,19],["m25.webp",0.3826,0.5983,0.1303,20],["m07.webp",0.281,0.4123,0.1301,21],["m06.webp",0.6764,0.71,0.096,22],["m14.webp",0.5293,0.7659,0.1236,23],["m04.webp",0.7046,0.5648,0.0907,24],["m09.webp",0.3983,0.4123,0.0883,25],["m18.webp",0.1738,0.4854,0.0784,26],["m13.webp",0.6373,0.7658,0.1201,27],["m15.webp",0.5098,0.8551,0.1144,28],["m16.webp",0.3983,0.7512,0.1254,29],["m01.webp",0.0786,0.196,0.1192,30],["m03.webp",0.7157,0.8461,0.0713,31],["m12.webp",0.6545,0.633,0.0856,32]]}, stickerRoll:{dir:'milon-hai-stickers/', count:30}, // [file, left, top, width (fractions of the board), z-index]
+   bigImgCaption:'Visual Language', bigText:'Milon Hai\u2019s visual language brings the Israeli street into the app. It draws its inspiration from old Israeli magazines, nostalgic objects, and the things that feel most Israeli.', hat3dMini:true,
    hat3d:{model:'milon-hai-hat-model.js?v=6', texture:'milon-hai-hat-pattern.jpg?v=4', textureScript:'milon-hai-hat-pattern.js?v=4', poster:'milon-hai-hat-cutout.webp'},
    brandColors:['#EE4C01','#9ACDFF','#F9C4D3','#005F10','#FFDB5A','#2A52BE','#EC0760','#FBFAF6','#000000'],
-   lead:'\u2018Milon Hai\u2019 is a concept app developed around a gap we identified among new immigrants in Israel: the lack of tools that teach the actual cultural context of local slang.',
-   body:['The result is an app that serves as a social and experiential platform, allowing users to \u2018collect\u2019 the Israeli street - from coffee shop slang to workplace expressions.','It goes beyond literal translations (\u2018what does it mean?\u2019), providing the full cultural context: tone, humor, and the situations in which each word is appropriately used.']},
-  {title:'Align', cat:'Speculative interface', year:'2026', client:'Bezalel Academy, Visual Communication, Year 4', role:'Course: Meaningful Interaction', tools:'Web (HTML, CSS, JavaScript, Canvas) \u00B7 Live data via Google Sheets', c1:'#E8619E', c2:'#5B3FC4', c3:'#0E9F6E', c4:'#141414', c5:'#F1EFEA', ang:140, siteLink:'https://avivcohendesign.github.io/just-right/', img:'align-align-icon.png', noHero:true,
+   lead:'\u2018Milon Hai\u2019 is a concept app developed around a gap we identified among new immigrants in Israel: the lack of tools that teach the actual cultural context of local slang. Existing dictionaries and translation apps explain what a word means, but not how it sounds, who says it, or when it fits. The project turns that gap into a visual identity and an app experience that make learning the Israeli street feel playful, colorful, and social.',
+   body:[]},
+  {title:'Align', hidden:true, cat:'Speculative interface', year:'2026', client:'Bezalel Academy, Visual Communication, Year 4', role:'Course: Meaningful Interaction', tools:'Web (HTML, CSS, JavaScript, Canvas) \u00B7 Live data via Google Sheets', c1:'#E8619E', c2:'#5B3FC4', c3:'#0E9F6E', c4:'#141414', c5:'#F1EFEA', ang:140, siteLink:'https://avivcohendesign.github.io/just-right/', img:'align-align-icon.png', noHero:true,
    strip:['align-screen-landing.jpg','align-screen-question.jpg','align-screen-board.jpg','align-screen-flood.jpg','align-screen-feel.jpg','align-screen-notes.jpg','align-screen-archive.jpg'], stripCaption:'The experience', stripWide:true,
    bigImg:['align-highschool-wall.jpg','align-highschool-canvas.jpg','align-highschool-floor.jpg'], bigImgRowFrom:1, bigImgRowCount:2, bigImgCaption:'The High School Project',
    lead:'As a high-school student I made a series of about thirty small canvases, each holding a single shape. I\u2019ve had OCD since I was a child, and my head was always busy with symmetry. There were shapes in my mind that I had to put in order. No one else could see them. The canvases were my first attempt to bring them out into the world, so people could see what I live with.',
    body:['Align carries that sensation instead of the picture. It takes the visual language of those shapes and turns it into something you have to put in order yourself.']},
+  {title:'Sensitive Weather', indexImg:'sensitive-weather-sw-index.png', indexSize:'min(32vw,420px)', cat:'UI/UX \u2219 App Design', year:'2026', client:'', role:'', tools:'', c1:'#8C9FFF', c2:'#EAEAE8', c3:'#707070', c4:'#0A0A0A', ang:150, img:'sensitive-weather-sw-hero.jpg', heroImg:'sensitive-weather-sw-hero.jpg',
+   midText:{title:'The Challenge', text:'Standard weather apps typically focus on temperature, precipitation, and cloud coverage. However, for individuals suffering from environmental sensitivities, such as allergies to pollen, dust, or mold, a \u201Csunny and beautiful day\u201D can often pose a high risk and cause significant physical discomfort. The challenge was to shift the forecast focus from general meteorological data to personalized, health-impacting information.'},
+   textAfter:{title:'Visual Language',
+     intro:'The visual concept centers around \u201Cvisualizing the invisible.\u201D In order to represent microscopic allergens like pollen and dust, we developed a unique graphic language that translates invisible threats into tangible UI elements:',
+     points:[['Texture as Data','Moving away from flat vectors, we utilized granular textures to visually communicate the density of airborne particles.'],
+       ['Organic Data Visualization','Graphs and maps feature fluid, non-linear shapes that mimic the natural dispersion of air currents.'],
+       ['AI-Generated Iconography','We leveraged AI generation tools to craft custom icons, creating a distinct, highly detailed, and cohesive visual language across the interface.']],
+     images:[['sensitive-weather-sw-icons.webp',0.5065],['sensitive-weather-sw-graphs.webp',2.2154]]},
+   strip:['sensitive-weather-sw-icon-01.webp','sensitive-weather-sw-icon-02.webp','sensitive-weather-sw-icon-03.webp','sensitive-weather-sw-icon-04.webp','sensitive-weather-sw-icon-05.webp','sensitive-weather-sw-icon-06.webp','sensitive-weather-sw-icon-07.webp','sensitive-weather-sw-icon-08.webp','sensitive-weather-sw-icon-09.webp','sensitive-weather-sw-icon-10.webp','sensitive-weather-sw-icon-11.webp','sensitive-weather-sw-icon-12.webp'], stripCaption:'',
+   rowCaption:'The Solution',
+   rowText:'A weather app designed specifically for users with respiratory sensitivities. Instead of generic forecasts, the app provides personalized alerts based on the user\u2019s specific triggers. It translates raw data (like Air Quality Index or pollen count) into actionable daily advice, helping users manage their environment and well-being effectively.',
+   img1:'sensitive-weather-sw-screen-1.webp?v=2', img2:'sensitive-weather-sw-screen-2.webp?v=2', img3:'sensitive-weather-sw-screen-3.webp?v=2', imgRow:true,
+   lead:'Sensitive Weather is a specialized weather application designed to empower individuals with environmental and respiratory sensitivities.',
+   body:['Looking beyond traditional meteorological forecasts, the app translates invisible environmental threats, such as pollen, dust, and mold, into personalized, health-impacting insights and actionable daily advice.',
+     'By combining a visually organic, texture-driven language with customizable sensitivity profiles and community-sourced reporting, Sensitive Weather helps users proactively manage their well-being and safely navigate their changing environments.']},
   {title:'Digital Nomads', cat:'Digital Illustration', year:'2026', client:'Editorial', role:'Illustration', tools:'Procreate, Illustrator', c1:'#e5ebfd', c2:'#6386f7', c3:'#3d5499', c4:'#ee9d81', c5:'#c96470', ang:120, mobileCompactImages:true, img:'digital-nomads.jpg', heroImg:'digital-nomads-hero.png', heroImgWidth:'85%', rowCaption:'Screen Examples',
    img1:'digital-nomads-shot-1.png', img2:'digital-nomads-shot-2.png', img3:'digital-nomads-shot-3.png', imgRow:true,
    img4:'digital-nomads-shot-4.png', img5:'digital-nomads-shot-5.png', img6:'digital-nomads-shot-6.png',
@@ -1796,6 +1933,10 @@ if(favoritesStack){
 
 const grid = document.getElementById('grid');
 const workPreview = document.getElementById('workPreview');
+const workPreviewHat = document.getElementById('workPreviewHat');
+const workPreviewMac = document.getElementById('workPreviewMac');
+const workPreviewMacVids = workPreviewMac ? [...workPreviewMac.querySelectorAll('video')] : [];
+let hatPreviewMounted = false;
 ALLWORKS.forEach((p,i)=>{
   const row = document.createElement('div');
   row.className = 'work-row';
@@ -1808,18 +1949,37 @@ ALLWORKS.forEach((p,i)=>{
     if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openProject(i, ALLWORKS); }
   });
   row.addEventListener('mouseenter', ()=>{
-    if(workPreview && p.img){
-      workPreview.src = p.img;
+    if(p.workPreviewVideo && workPreviewMac){
+      // Kodo: the phone flow on its own; the corners are rounded off so no square background shows
+      workPreviewMacVids.forEach((v, k)=>{
+        const src = p.workPreviewVideo[k];
+        v.style.display = src ? '' : 'none';
+        if(src && v.getAttribute('src') !== src) v.src = src;
+        if(src) v.play().catch(()=>{});
+      });
+      workPreviewMac.classList.add('show');
+    } else if(p.hat3d && workPreviewHat){
+      // Milon Hai: the spinning 3D hat instead of a flat picture
+      if(!hatPreviewMounted){ hatPreviewMounted = true; mountHat3d(workPreviewHat, p.hat3d, {roll:true, startAng:4.573, always:true}); }
+      workPreviewHat.classList.add('show');
+    } else if(workPreview && (p.indexImg || p.img)){
+      workPreview.src = p.indexImg || p.img;
+      workPreview.style.width = workPreview.style.height = p.indexImg ? (p.indexSize || 'min(24vw,320px)') : '';   // the tall cut-out reads smaller than the photos
       workPreview.classList.add('show');
     }
   });
   row.addEventListener('mousemove', (e)=>{
-    if(!workPreview || !workPreview.classList.contains('show')) return;
-    workPreview.style.left = (e.clientX + 26) + 'px';
-    workPreview.style.top = (e.clientY - 210) + 'px';
+    const pv = (workPreviewMac && workPreviewMac.classList.contains('show')) ? workPreviewMac : (workPreviewHat && workPreviewHat.classList.contains('show')) ? workPreviewHat : workPreview;
+    if(!pv || !pv.classList.contains('show')) return;
+    // keep the whole picture on screen - near the right edge it used to be cut off
+    const pw = pv.offsetWidth || 0, ph = pv.offsetHeight || 0;
+    pv.style.left = Math.max(8, Math.min(e.clientX + 26, innerWidth - pw - 12)) + 'px';
+    pv.style.top = Math.max(8, Math.min(e.clientY - 210, innerHeight - ph - 12)) + 'px';
   });
   row.addEventListener('mouseleave', ()=>{
     if(workPreview) workPreview.classList.remove('show');
+    if(workPreviewHat) workPreviewHat.classList.remove('show');
+    if(workPreviewMac){ workPreviewMac.classList.remove('show'); workPreviewMacVids.forEach(v=>v.pause()); }
   });
   grid.appendChild(row);
 });
@@ -1907,7 +2067,7 @@ updateScrollProgress();
   /* pull the trail images from ball-pit-images/ - drop whichever pictures you want in that
      folder and list their filenames below. */
   const TRAIL_FILENAMES = [
-    '1.PNG', '2.png', '3.PNG', '555.png', '55555.png', '666.png', 'DSC03374.jpg', 'DSC03425.jpg',
+    '1.PNG', '2.png', '3.PNG', '55555.png', 'DSC03374.jpg', 'DSC03425.jpg',
     'DSC04063 2.JPEG', 'Gemini_Generated_Image_baozn8baozn8baoz 10.png', 'Gemini_Generated_Image_c4o3wfc4o3wfc4o3.png',
     'Group 442.png', 'Group 445.png', 'Group 57.png',
     'Screenshot 2026-07-29 at 14.58.54.png', 'Screenshot 2026-07-29 at 14.59.04.png',
@@ -1917,9 +2077,9 @@ updateScrollProgress();
     'Untitled_Artwork 5.png', 'Untitled_Artwork 8 1.png', 'Untitled_Artwork copy.png',
     'grunge.jpg', 'kodo-hero.png', 'kodo-icon-button.png', 'kodo-icon-led.png',
     'kodo-icon-network.png', 'kodo-icon-pi1.png', 'kodo-icon-pi2.png', 'kodo-icon-screen.png',
-    'kodo-icon-wires.png', 'kodo.png', 'maskit-cotton.png', 'maskit-poster-1.jpg',
+    'kodo-icon-wires.png', 'maskit-cotton.png', 'maskit-poster-1.jpg',
     'maskit-poster-2.jpg', 'maskit-poster-3.jpg', 'milon-hai.png', 'netflix-dating.png',
-    'prism.png', 'rootea.png', 'vouch.png', 'אליס .PNG', 'בלנסטון סטיקר ורוד.png',
+    'prism.png', 'rootea.png', 'אליס .PNG', 'בלנסטון סטיקר ורוד.png',
     'מוקאפ שעונים copy.png', 'סטיקר קרמבו.png', 'שלופפפפפ_Main.PNG'
   ];
   const trailImages = TRAIL_FILENAMES.map(f => 'ball-pit-images/' + f);
@@ -2147,10 +2307,10 @@ updateScrollProgress();
   if(!list) return;
   list.className = 'wid-grid';
   const AREAS = [
-    ['UI / UX',      [['kodo-wid-screen.jpg','Kodo'], ['prism-flow-poster.jpg','Prism']]],
-    ['Interactive',  [['unfiled-wid-b.jpg','Unfiled'], ['unfiled-wid-a.jpg','Unfiled']]],
+    ['UI / UX',      [['milon-hai-mh-media.png','Milon Hai','shot3'], ['milon-hai-mh-home.png','Milon Hai','shot3'], ['milon-hai-mh-stickers.png','Milon Hai','shot3']]],
+    ['Interactive',  [['prism-wid-canvas.jpg','Prism'], ['prism-flow-poster.jpg','Prism']]],
     ['Branding',     [['maskit-code-wid-cotton.jpg','Maskit.code'], ['maskit-code-wid-brandbook.jpg','Maskit.code']]],
-    ['Illustration', [['digital-nomads-wid-screen-2.png','Digital Nomads','shot'], ['digital-nomads-wid-screen-1.png','Digital Nomads','shot']]]
+    ['Illustration', [['digital-nomads-wid-screen-4.png','Digital Nomads','shot'], ['digital-nomads-wid-screen-3.png','Digital Nomads','shot']]]
   ];
   const fan = [ {r:'-6deg', r2:'-10deg', x:'-22%', y:'-6px'}, {r:'6deg', r2:'9deg', x:'22%', y:'8px'} ];
   AREAS.forEach(([name, items], i)=>{
@@ -2162,7 +2322,7 @@ updateScrollProgress();
     const seen = new Set();
     const open = title=>{ const pr = ALLWORKS.find(x=>x.title===title); if(pr) openProject(ALLWORKS.indexOf(pr), ALLWORKS); };
     items.forEach(([src, title, kind], k)=>{
-      const f = kind === 'plain' ? {r:'0deg', r2:'-2deg', x:'0%', y:'0px'} : kind === 'shot' ? [{r:'-5deg', r2:'-9deg', x:'-30%', y:'0px'}, {r:'5deg', r2:'8deg', x:'30%', y:'-10px'}][k] : fan[k];
+      const f = kind === 'plain' ? {r:'0deg', r2:'-2deg', x:'0%', y:'0px'} : kind === 'shot3' ? [{r:'-7deg', r2:'-12deg', x:'-42%', y:'4px'}, {r:'0deg', r2:'-1deg', x:'0%', y:'-6px'}, {r:'7deg', r2:'12deg', x:'42%', y:'4px'}][k] : kind === 'shot' ? [{r:'-5deg', r2:'-9deg', x:'-30%', y:'0px'}, {r:'5deg', r2:'8deg', x:'30%', y:'-10px'}][k] : items.length === 1 ? {r:'-3deg', r2:'-6deg', x:'0%', y:'0px'} : fan[k];
       const im = document.createElement('img');
       im.src = src; im.alt = title; im.loading = 'lazy';
       im.style.setProperty('--r', f.r); im.style.setProperty('--r2', f.r2);
@@ -2170,6 +2330,7 @@ updateScrollProgress();
       im.style.zIndex = k + 1;
       if(kind === 'plain') im.classList.add('plain');
       if(kind === 'shot') im.classList.add('shot');
+      if(kind === 'shot3') im.classList.add('shot3');
       im.addEventListener('click', ()=>open(title));
       stack.appendChild(im);
       if(!seen.has(title)){
@@ -2530,7 +2691,7 @@ function buildHat(T, stage, print, opts){
     raf = requestAnimationFrame(frame);
     const dt = Math.min(0.05, (t - last) / 1000); last = t;
     const overlay = document.getElementById('project');
-    if(!visible || document.hidden || (overlay && !overlay.classList.contains('open'))) return;
+    if(!visible || document.hidden || (!opts.always && overlay && !overlay.classList.contains('open'))) return;
     if(!dragging){
       ang += ((reduce ? 0 : 0.3) + vel) * dt;
       vel *= Math.pow(0.05, dt);
