@@ -274,35 +274,6 @@
 
   /* FAVORITE WORKS - the section is scroll-tall; the stack pins in place with
      position:sticky and a new card joins it for each slice of scroll progress you pass */
-  #favorites{display:none !important}
-  #favorites{--bg:#F2C6DA;--ink:#1D4A36;--ink-soft:#F1F1EF;--ink-faint:#F1F1EF;--line:rgba(30,74,54,.3);
-    background:var(--bg);height:170vh}
-  .favorites-sticky{position:sticky;top:0;height:100vh;display:flex;
-    align-items:center;justify-content:center;overflow:hidden}
-  .favorites-inner{display:flex;flex-direction:column;align-items:center;
-    justify-content:center;padding:5rem 1.5vw;max-width:var(--maxw);margin:0 auto;text-align:center}
-  .favorites-kicker{font-family:var(--body);font-style:normal;font-size:1rem;color:var(--ink);
-    margin-bottom:.6rem;display:block}
-  .favorites-title{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(2.2rem,4.6vw,3.6rem);color:var(--ink);margin-bottom:3rem}
-  .favorites-stack{position:relative;width:100%;max-width:520px;height:380px}
-  .fav-card{position:absolute;top:0;left:50%;width:100%;height:100%;border-radius:14px;
-    overflow:hidden;box-shadow:0 20px 45px rgba(20,20,25,.22);cursor:pointer;
-    background-size:cover;background-position:center;
-    opacity:0;transform:translate(-50%,40px) rotate(0deg) scale(.9);
-    transition:opacity .22s cubic-bezier(.16,.8,.3,1),transform .22s cubic-bezier(.16,.8,.3,1)}
-  .fav-card.in{opacity:1}
-  .fav-card.in:not(.fav-front):hover{filter:brightness(1.1)}
-  .fav-card.fav-front{cursor:pointer}
-  .fav-card .fav-label{position:absolute;top:1.1rem;left:1.1rem;padding:.4rem .9rem;
-    background:rgba(255,255,255,.2);color:#fff;border-radius:999px;font-family:var(--body);
-    -webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
-    border:1px solid rgba(255,255,255,.55);text-shadow:0 1px 6px rgba(0,0,0,.25);
-    font-size:.78rem;font-weight:600;box-shadow:0 6px 18px rgba(20,20,25,.18),inset 0 1px 0 rgba(255,255,255,.6)}
-  @media(max-width:880px){
-    #favorites{height:150vh}
-    .favorites-stack{height:280px}
-    .favorites-inner{padding:4rem 1.4rem}
-  }
 
   /* WORKS */
   #works{--bg:#1D4A36;--ink:#F1F1EF;--ink-soft:#F2C6DA;--ink-faint:#F2C6DA;--line:rgba(242,198,218,.45);
@@ -1006,7 +977,7 @@
           </div>
           <div>
             <div class="about-title magnetic-title">About</div>
-            <a class="about-resume" href="Aviv_Cohen_Resume_new.pdf" target="_blank" rel="noopener">See my Resume &rarr;</a>
+            <a class="about-resume" href="Aviv_Cohen_Resume.pdf?v=5" target="_blank" rel="noopener">See my Resume &rarr;</a>
             <p class="about-text">I&rsquo;m Aviv, a UI/UX product designer and fourth-year Visual Communication student at Bezalel Academy. With a lifelong foundation in art and illustration, I channel a strong sense of visual language into digital products&mdash;turning complex ideas into experiences that are clear, precise, and a pleasure to use.</p>
             <p class="about-text">Code is part of my process: I build interactive prototypes with Claude Code to test ideas as people actually use them. Alongside product design, I also work in branding and illustration.</p>
           </div>
@@ -1015,19 +986,6 @@
 
       <div class="works-strip-wrap">
         <div class="works-strip-track" id="worksStripTrack"></div>
-      </div>
-    </section>
-
-    <!-- FAVORITE WORKS - tall scroll track; the stack stays pinned and a new card
-         joins it for each bit of scroll progress through the section -->
-    <section class="section" id="favorites">
-      <div class="sec-bg"></div>
-      <div class="favorites-sticky">
-        <div class="favorites-inner">
-          <span class="favorites-kicker">A few I&rsquo;m proud of</span>
-          <div class="favorites-title magnetic-title">Favorite Works</div>
-          <div class="favorites-stack" id="favoritesStack"></div>
-        </div>
       </div>
     </section>
 
@@ -1170,12 +1128,12 @@
     <button class="rl-close" id="rlClose" aria-label="Close">&times;</button>
     <div class="rl-scroll" id="rlScroll">
       <div class="rl-page">
-        <img src="resume-page-new.png" alt="Aviv Cohen - Resume">
+        <img src="resume-page.png?v=5" alt="Aviv Cohen - Resume">
         <!-- the page is an image, so the "My Portfolio" link is a transparent hotspot placed over it -->
         <a class="rl-link" href="https://avivcohendesign.github.io/" target="_blank" rel="noopener" aria-label="My Portfolio"></a>
       </div>
     </div>
-    <a class="rl-download" href="Aviv_Cohen_Resume_new.pdf" download="Aviv_Cohen_Resume.pdf">Download PDF</a>
+    <a class="rl-download" href="Aviv_Cohen_Resume.pdf?v=5" download="Aviv_Cohen_Resume.pdf">Download PDF</a>
   </div>
 
   <div class="pitch-lightbox" id="pitchLightbox">
@@ -1270,32 +1228,32 @@ const obs = new IntersectionObserver((entries)=>{
 /* PLAYGROUND - add items to this list (order = reading order across the columns).
    r = height / width of the item (keeps the columns balanced); span:2 makes an item two columns wide. Optional link:'https://...' adds a yellow "Watch" badge. */
 const PLAYGROUND = [
-  {src:'playground/web/screen-recording-2.mp4', r:.798},
-  {src:'playground/web/shlop-main.webp', r:.551, span:2},
-  {src:'playground/web/alice-6.webp', r:.992},
-  {src:'playground/web/banner-graphic-design.mp4', r:1.25},
-  {src:'playground/web/Free_Playing_Cards_Mockup_7.webp', r:.749},
-  {src:'playground/web/grunge.webp', r:.847},
-  {src:'playground/web/red-dome-mockup.webp', r:.75},
-  {src:'playground/web/card-jack.webp', r:1.398},
-  {src:'playground/web/BD-2.webp', r:.667},
-  {src:'playground/web/Untitled-3-06.webp', r:.698},
-  {src:'playground/web/Untitled-3-07.webp', r:.698},
-  {src:'playground/web/ny-guide.webp', r:1.414},
-  {src:'playground/web/prague-guide.webp', r:1.414},
-  {src:'playground/web/book-hands.webp', r:1.165},
-  {src:'playground/web/book-spread.webp', r:.741},
-  {src:'playground/web/book-binding.webp', r:.666},
-  {src:'playground/web/zine-spread.webp', r:.685},
-  {src:'playground/web/poster-777-1.webp', r:.707},
-  {src:'playground/web/rootea.webp', r:.649},
-  {src:'playground/web/img8109.webp', r:1.334},
-  {src:'playground/web/666.webp', r:.641},
-  {src:'playground/web/Four_Fold_Brochure_Mockup_2.webp', r:.542},
-  {src:'playground/web/watch-screens.webp', r:.876},
-  {src:'playground/web/IMG_7063.webp', r:1.334},
-  {src:'playground/web/panorama-illustration.webp', r:.481},
-  {src:'playground/web/alice-5.webp', r:1.544},
+  {src:'playground/videos/kids-book-animation.mp4', r:.798},
+  {src:'playground/images/alice-1.webp', r:.551, span:2},
+  {src:'playground/images/alice-2.webp', r:.992},
+  {src:'playground/videos/poster-motion.mp4', r:1.25},
+  {src:'playground/images/grandma-cards.webp', r:.749},
+  {src:'playground/images/grunge-zine-1.webp', r:.847},
+  {src:'playground/images/grandma-board-game.webp', r:.75},
+  {src:'playground/images/card-jack.webp', r:1.398},
+  {src:'playground/images/grunge-zine-2.webp', r:.667},
+  {src:'playground/images/painting-1.webp', r:.698},
+  {src:'playground/images/painting-2.webp', r:.698},
+  {src:'playground/images/ny-guide.webp', r:1.414},
+  {src:'playground/images/prague-guide.webp', r:1.414},
+  {src:'playground/images/book-hands.webp', r:1.165},
+  {src:'playground/images/book-spread.webp', r:.741},
+  {src:'playground/images/book-binding.webp', r:.666},
+  {src:'playground/images/zine-spread.webp', r:.685},
+  {src:'playground/images/poster.webp', r:.707},
+  {src:'playground/images/rootea-teabags.webp', r:.649},
+  {src:'playground/images/rootea-bag.webp', r:1.334},
+  {src:'playground/images/raash-books.webp', r:.641},
+  {src:'playground/images/brochure-fold.webp', r:.542},
+  {src:'playground/images/vouch-watch.webp', r:.876},
+  {src:'playground/images/rootea-pattern.webp', r:1.334},
+  {src:'playground/images/panorama-illustration.webp', r:.481},
+  {src:'playground/images/alice-3.webp', r:1.544},
 ];
 (function(){
   const grid = document.getElementById('pgGrid');
@@ -1844,11 +1802,7 @@ function openProject(id, list){
   overlay.scrollTo({top:0});
   body.classList.add('project-open');
   body.style.overflow='hidden';
-  if(p.title === 'GRUNGE' || p.title === 'rootea'){
-    body.dataset.theme = 'dark';
-  } else {
-    delete body.dataset.theme;
-  }
+  delete body.dataset.theme;
   if(p.squareGrid){
     body.dataset.projectGrid = 'square';
   } else if(p.masonryGrid){
@@ -1918,16 +1872,16 @@ document.addEventListener('keydown',(e)=>{
 /* ---------- MY WORKS PAGE (separate page, grid of 10) ---------- */
 const ALLWORKS_ALL = [
   {title:'Unfiled', wideLeft:true, siteLinks:[['#','View the archive'],['#','View the tool']], cat:'Speculative Interface \u2219 UI/UX', year:'', client:'', role:'', tools:'', c1:'#E8B4CB', c2:'#2B2A29', ang:140, midFirst:true,
-   midText:{title:'The Problem', text:'AI answers are built from data in which women are underrepresented, so the default they produce is often male. These gaps are hard to notice because the answer sounds confident and complete. The people who are affected can’t see what is missing, and nobody keeps a record of where it happens.\n\nOur goal: to make the absence visible. We want a person to see, in the moment they read an AI answer, what it leaves out, and we want the gaps to be documented in one place, so the pattern becomes clear and can’t be dismissed as a one-off mistake.',media:'unfiled-unfiled-hero.jpg', mediaFirst:true},
-   img:'unfiled-unfiled-index.jpg', heroImg:'unfiled-unfiled-home.jpg', heroCaption:'The Solution', heroText:'We designed two connected parts: an archive that documents the gaps, and an extension that surfaces them while you use the AI. The extension doesn’t rewrite the AI’s answer. It places the correction beside it, so you can compare what was said with what was left out. Seeing the original and the correction side by side is the point.',
-   bigImg:['unfiled-unfiled-map.jpg','unfiled-unfiled-topics.jpg','unfiled-unfiled-folder.jpg','unfiled-unfiled-extension.jpg'],
+   midText:{title:'The Problem', text:'AI answers are built from data in which women are underrepresented, so the default they produce is often male. These gaps are hard to notice because the answer sounds confident and complete. The people who are affected can’t see what is missing, and nobody keeps a record of where it happens.\n\nOur goal: to make the absence visible. We want a person to see, in the moment they read an AI answer, what it leaves out, and we want the gaps to be documented in one place, so the pattern becomes clear and can’t be dismissed as a one-off mistake.',media:'unfiled-hero.webp', mediaFirst:true},
+   img:'unfiled-index.webp', heroImg:'unfiled-home.webp', heroCaption:'The Solution', heroText:'We designed two connected parts: an archive that documents the gaps, and an extension that surfaces them while you use the AI. The extension doesn’t rewrite the AI’s answer. It places the correction beside it, so you can compare what was said with what was left out. Seeing the original and the correction side by side is the point.',
+   bigImg:['unfiled-map.webp','unfiled-topics.webp','unfiled-folder.webp','unfiled-unfiled-extension.jpg'],
    bigImgSubCaptions:['The map - kinds of gap','Inside the topics','A topic folder - Women inventors','The extension - Default, a fictional AI'],
    bigImgCaption:'Inside the archive',
    textAfter:{title:'How it works', points:[['The archive','The archive is organized by topic, from medicine and law to history, work and technology. Each topic holds the real AI answers we collected, the missing piece, and sources that back it up: articles, reports and original documents. Topics are grouped into kinds of gap, such as absence, historical erasure, male default, stereotype filling, dismissal, different answers and compounded gaps, where gender meets race, age or disability. You can open a topic like a folder and read it, or zoom out into one map where related topics sit close together and are connected across categories.'],['The tool','The tool is a browser extension that works beside a regular AI chat. When you ask a question the archive already covers, it flags the gap in the answer and shows what is missing and where it comes from, with a link to the topic in the archive. When the question isn’t covered, you can add it to the archive. The extension turns the archive from a place you visit into something that works at the moment the gap appears.']]},
    lead:'Unfiled is a speculative interface that makes the gender gaps in AI answers visible, and fixable. When you ask an AI a question, the answer often reads as complete, but it quietly leaves women out: a heart attack described by male symptoms, a crash test dummy that is always a man, a history of invention with no inventors who are women. Unfiled does two things. It is an archive that collects these gaps topic by topic, with the real answers ChatGPT, Gemini and Meta AI gave and the sources that fill what they left out. And a tool that brings the archive back into the moment of asking, as an extension that sits next to the AI\u2019s answer and shows what it missed, without overwriting the answer itself. The result is an interface where the gap stops being a silence and becomes something you can see, read and trace to its source.', body:[]},
-  {title:'Kodo', bottomImg:'kodo-kodo-console.jpg', workPreviewVideo:['kodo-kodo-flow-cropped.mp4?v=2'], cat:'Visual Identity \u2219 UI/UX', year:'2026', client:'KODO', role:'Brand Identity, Packaging', tools:'Figma, Illustrator', c1:'#afd3e4', c2:'#6297d8', c3:'#f09035', c4:'#e4542d', c5:'#4da34e', c6:'#ee7cb1', c7:'#f0ebe0', ang:130, midFirst:true,
+  {title:'Kodo', bottomImg:'kodo-kodo-console.jpg', workPreviewVideo:['kodo-phone-flow.mp4?v=2'], cat:'Visual Identity \u2219 UI/UX', year:'2026', client:'KODO', role:'Brand Identity, Packaging', tools:'Figma, Illustrator', c1:'#afd3e4', c2:'#6297d8', c3:'#f09035', c4:'#e4542d', c5:'#4da34e', c6:'#ee7cb1', c7:'#f0ebe0', ang:130, midFirst:true,
    midText:{title:'The Challenge', text:'Kids spend hours on screens every day - in 2021, tweens averaged about 5.5 hours and teens about 8.5 hours of entertainment screen use a day - yet almost all of that time is spent consuming, and only a small share goes to creating anything (Common Sense Media). Screens keep turning kids into users instead of makers, and keep them apart instead of together.', media:'kodo-kodo-hero-video.mp4', mediaFirst:true},
-   img:'kodo.jpg', heroMacbook:true, heroVideo:'kodo-desktop-flow.mp4', heroVideoPoster:'kodo-desktop-flow-poster.jpg', heroCaption:'The Solution', heroText:'With KODO, kids set up their own cyber decks and build their own games to play on them, returning a sense of agency and ownership over tech that we haven\u2019t had since the days of retro arcades. Our vision is for classrooms to be full of students swapping decks and comparing games so screens don\u2019t keep isolating us, but rather bring back creativity and community.', heroSub:'The desktop building interface', heroExtra:{src:'kodo-kodo-flow-cropped.mp4?v=2', src2:'kodo-kodo-flow-cropped-copy.mp4', first:true}, img2:'kodo.jpg', img2Caption:'The full Cyber Deck Creative Kit', img2Text:'The kit takes KODO off the screen. Each kid designs their own cyber deck, from the cards to the box, so the game they build on the computer becomes something physical they can hold, show off, and swap with friends.',
+   img:'kodo-cover.webp', heroMacbook:true, heroVideo:'kodo-desktop-flow.mp4', heroVideoPoster:'kodo-desktop-flow-poster.jpg', heroCaption:'The Solution', heroText:'With KODO, kids set up their own cyber decks and build their own games to play on them, returning a sense of agency and ownership over tech that we haven\u2019t had since the days of retro arcades. Our vision is for classrooms to be full of students swapping decks and comparing games so screens don\u2019t keep isolating us, but rather bring back creativity and community.', heroSub:'The desktop building interface', heroExtra:{src:'kodo-phone-flow.mp4?v=2', src2:'kodo-phone-flow-2.mp4', first:true}, img2:'kodo-cover.webp', img2Caption:'The full Cyber Deck Creative Kit', img2Text:'The kit takes KODO off the screen. Each kid designs their own cyber deck, from the cards to the box, so the game they build on the computer becomes something physical they can hold, show off, and swap with friends.',
    strip:['kodo-icon-led.png','kodo-icon-network.png','kodo-icon-screen.png','kodo-icon-button.png','kodo-icon-pi1.png','kodo-icon-pi2.png','kodo-icon-wires.png'], stripCaption:'Visual Language', stripLogo:'kodo-group-57.png', stripColors:['#AFD3E4','#6297D8','#F09035','#E4542D','#4DA34E','#EE7CB1','#F0EBE0'],
    stripText:{intro:'KODO\u2019s visual language turns the hardware inside a cyber deck into friendly characters, so technology feels like a toy to build with rather than a black box.',
      points:[['Building-Block Logo','The logo is made of four simple shapes - a pink flag, an orange circle, a green half-round and a blue circle - like blocks a child can stack, echoing the act of putting a deck together.'],
@@ -1935,24 +1889,15 @@ const ALLWORKS_ALL = [
        ['A Warm, Playful Palette','Bold pink, orange, green and blue on a warm cream background keep everything bright and approachable, closer to a classroom toy than to a gadget.']]},
    processCaption:'Behind the scenes - the process',
    btsImages:['kodo-prototype-1.jpg','kodo-prototype-2.jpg','kodo-prototype-3.jpg'],
-   /* hidden for now - rename back to processPairs to show the photo → illustration pairs again */
-   processPairsHidden:[
-     {photo:'kodo-ref-1.jpg', illust:'kodo-group-43.png'},
-     {photo:'kodo-ref-2.jpg', illust:'kodo-group-44.png'},
-     {photo:'kodo-ref-3.jpg', illust:'kodo-group-45.png'},
-     {photo:'kodo-ref-4.jpg', illust:'kodo-group-46.png'},
-     {photo:'kodo-ref-5.jpg', illust:'kodo-group-47.png'},
-     {photo:'kodo-ref-6.jpg', illust:'kodo-group-48.png'}
-   ],
    pitchCaption:'Pitch',
-   pitchSlides:['pitch-1.jpg','pitch-2.jpg','pitch-3.jpg','pitch-4.jpg','pitch-5.jpg','pitch-6.jpg','pitch-7.jpg','pitch-8.jpg','pitch-9.jpg','pitch-10.jpg','pitch-11.jpg','pitch-12.jpg','pitch-13.jpg','pitch-14.jpg','pitch-15.jpg','pitch-16.jpg','pitch-17.jpg','pitch-18.jpg','pitch-19.jpg','pitch-20.jpg','pitch-21.jpg'],
+   pitchSlides:['pitch-1.jpg','pitch-2.jpg','pitch-3.jpg','pitch-4.jpg','pitch-5.jpg','pitch-6.jpg','pitch-7.jpg','pitch-8.jpg','pitch-9.jpg','pitch-10.jpg','pitch-11.jpg','pitch-12.jpg','pitch-13.jpg','pitch-14.jpg','pitch-15.jpg','pitch-16.jpg','pitch-17.jpg','pitch-18.jpg','kodo-pitch-19.webp','kodo-pitch-20.webp','kodo-pitch-21.jpg'],
    lead:'Meet KODO! Where Montessori principles meet the vibecoding and cyber decks of today. Instead of raising more iPad kids, we believe the next generation will be one of creators and visionaries: with the right tools, of course.',
    body:['KODO is a Cyber Deck Creative Kit and a game-building interface: kids assemble their own small computer, then create games for it by typing or saying what they want, with an AI helper, Vibey, explaining each step.','The project covers the whole brand - the visual identity, the packaging, the illustrated parts of the kit and the interface kids build with.']},
-  {title:'Maskit.code', indexImg:'maskit-img-48.png', cat:'Speculative Branding', year:'2024', client:'Maskit.code', role:'Brand Identity, Web Design', tools:'Figma, Illustrator', c1:'#ffffff', c2:'#1c1c1c', ang:140, siteLink:'maskit-site-final.html', midFirst:true,
-   midText:{title:'The Challenge', text:'Maskit is a historic fashion house, built on fabric, craft and the feel of a garment in the hand. But more of life is moving onto screens, and physical things are turning into pixels. What happens to a brand made of materiality when the physical world disappears completely?',media:'maskit-vid-1.mp4', mediaFirst:true},
-   img:'maskit-cotton.jpg', heroVideo:'maskit-code-flow.mp4', heroVideo2:'maskit-code-site-2.mp4', heroCaption:'The Solution', heroText:'In this future, Maskit becomes a marketplace for virtual assets. The historical garments no longer exist in physical form; they are sold as incredibly detailed text prompts. Through words and code, the brand keeps the haute couture, luxury and exclusivity that defined it.', heroSub:'The site',
+  {title:'Maskit.code', indexImg:'maskit-code-maskit-index.webp', cat:'Speculative Branding', year:'2024', client:'Maskit.code', role:'Brand Identity, Web Design', tools:'Figma, Illustrator', c1:'#ffffff', c2:'#1c1c1c', ang:140, siteLink:'maskit-site/index.html', midFirst:true,
+   midText:{title:'The Challenge', text:'Maskit is a historic fashion house, built on fabric, craft and the feel of a garment in the hand. But more of life is moving onto screens, and physical things are turning into pixels. What happens to a brand made of materiality when the physical world disappears completely?',media:'maskit-code-maskit-farm.mp4', mediaFirst:true},
+   img:'maskit-code-maskit-cotton.webp', heroVideo:'maskit-code-flow-2.mp4', heroVideo2:'maskit-code-website.mp4', heroCaption:'The Solution', heroText:'In this future, Maskit becomes a marketplace for virtual assets. The historical garments no longer exist in physical form; they are sold as incredibly detailed text prompts. Through words and code, the brand keeps the haute couture, luxury and exclusivity that defined it.', heroSub:'The site',
    featureMain:'maskit-code-brandbook.mp4', featureMainCompact:true, featureExtra:'maskit-code-Screenshot-2026-10-25-at-17.50.15.png',
-   featureSide:['maskit-brandbook-1.png','maskit-brandbook-2.png','maskit-brandbook-3.png'],
+   featureSide:['maskit-code-maskit-brandbook-1.webp','maskit-code-maskit-brandbook-2.webp','maskit-code-maskit-brandbook-3.webp'],
    featureCaption:'Visual Language',
    featureText:'The visual language of maskit.code was born from a feeling of \u201Ccyber-couture\u201D: a historic brand that gave up physical production and now sells garments as ciphers. The palette is restrained on purpose: charcoal black, bone white and warm stone grays. With no loud color in the interface, the typography and the imagery carry the brand, and the only color that enters comes from the garments and the archive themselves. The typography relies on technical monospace fonts and data matrices that present each garment as a textual specification, as if woven from code. Against this coldness, and not in place of it, I used blurred, expressive images of garments alongside historical black-and-white archive material, which bring craft and handwork back into the picture. I kept Maskit\u2019s original 1954 logo as a \u201Cheritage stamp,\u201D the mark through which the digital world still recognizes the brand.',
    img1:'maskit-code-detail.mp4', img1Compact:true,
@@ -1963,21 +1908,21 @@ const ALLWORKS_ALL = [
      points:[['Patch Cables','Every connection is a white cable with a metal jack plug. Dragging a cable from one input to another is how users build their visual, so the act of creating feels like wiring a modular synthesizer.'],
        ['Glass on Dark','Frosted glass cards float over a near-black stage, keeping the focus on the colorful visuals and making the interface feel like a dimly lit studio at night.'],
        ['Color as Sound','The palette of red, deep blue and purple glows, pulses and blends like light reacting to music, so color always feels alive and connected to the track.']],
-     hint:'Try it: drag the cable from Sound into Visual.'}}, c1:'#FF1907', c2:'#000EA7', c3:'#671590', c4:'#000000', c5:'#ffffff', ang:160, img:'prism-prism-laptop.png?v=3', heroVideo:'prism-flow.mp4', heroVideoPoster:'prism-flow-poster.jpg', heroCaption:'The Solution', heroText:'Prism lets them turn a song into a moving visual on their own.',
+     hint:'Try it: drag the cable from Sound into Visual.'}}, c1:'#FF1907', c2:'#000EA7', c3:'#671590', c4:'#000000', c5:'#ffffff', ang:160, siteLinks:[['prism-canvas.html','Try the canvas']], img:'prism-laptop.webp?v=3', heroVideo:'prism-flow-1.mp4', heroVideoPoster:'prism-flow-poster.jpg', heroCaption:'The Solution', heroText:'Prism lets them turn a song into a moving visual on their own.',
    midFirst:true,
    midText:{title:'The Challenge', text:'Independent artists often have no budget, studio, or designer - yet every song needs a moving visual. On Spotify, adding a high-quality Canvas (the looping video behind a track) has increased streams by up to 120% and saves by up to 114% (Spotify for Artists). Without one, a release competes with nothing more than a still cover. And promotion is already a loss for most: 75% of self-releasing musicians who pay for promotion don\u2019t earn that money back.', media:'prism-promo.mp4', mediaFirst:true},
-   img1:'prism-flow-copy.mp4', img1Text:'The user experience is built around the metaphor of a modular synthesizer / patch cables: the user \u201Cconnects cables\u201D between different inputs - image, color, texture, mood, lyrics - into a canvas, and everything feeds into the visual.', img2:'prism-flow-2.mp4', img2Caption:'Your DROP visual is ready', img2Text:'The conceptual core is \u201CAlbum DNA\u201D: each album gets a single, unified generative visual identity, and every song inherits its own variation from it - so all the tracks feel like one family without being identical. Living covers for every track.',
+   img1:'prism-flow-2-2.mp4', img1Text:'The user experience is built around the metaphor of a modular synthesizer / patch cables: the user \u201Cconnects cables\u201D between different inputs - image, color, texture, mood, lyrics - into a canvas, and everything feeds into the visual.', img2:'prism-flow-2.mp4', img2Caption:'Your DROP visual is ready', img2Text:'The conceptual core is \u201CAlbum DNA\u201D: each album gets a single, unified generative visual identity, and every song inherits its own variation from it - so all the tracks feel like one family without being identical. Living covers for every track.',
    lead:'A tool for creating visual identity for music - a prototype built as a UI/UX studio project at Bezalel in partnership with Lightricks.',
    body:['It gives independent artists a way to turn their songs into moving visuals - Spotify Canvas loops, social media content and visuals for live shows - without a budget, a studio or a designer.',
      'Each album gets one generative visual identity, its \u201CAlbum DNA\u201D, and every track grows its own variation from it. Users shape the look by patching cables between inputs such as image, color, texture, mood and lyrics, the way a musician wires a synthesizer.']},
-  {title:'Milon Hai', cat:'Visual Identity \u2219 UI/UX \u2219 Branding', year:'2026', client:'Milon Hai', role:'Pattern Design, Merch', tools:'Illustrator, Photoshop', c1:'#ED0560', c2:'#FFDB5A', c3:'#2A52BE', c4:'#005F10', c5:'#F9C4D3', c6:'#EE4C01', ang:135, midFirst:true, midText:{title:'The Challenge', text:'Moving to a new country takes more than learning the language. Slang, tone and humor carry the culture, and Hebrew slang changes from the street to the office to the group chat. Yet dictionaries and translation apps only translate words and leave out the context. New immigrants in Israel can learn what a word means and still not know how it sounds, who says it, or when it is right to say it. So they stay a step outside everyday conversations, and the cultural gap shows up in small moments at work, with neighbors and with friends. There are no tools built to teach the local street, only the words themselves.', media:'milon-hai-landing-flow-v2.mp4', mediaFirst:true}, img:'milon-hai.jpg', heroVideo:'milon-hai-flow.mp4', heroVideoPoster:'milon-hai-flow-poster.jpg', heroVideoCompact:true, heroVideo2:'milon-hai-milon-hai-flow-2.mp4?v=2', heroVideoSide:true, heroCaption:'The Solution', heroText:'Milon Hai is an app that works as a social and experiential platform, letting users \u2018collect\u2019 the Israeli street, from coffee shop slang to workplace expressions. It goes beyond literal translation and gives the full cultural context: the tone, the humor, and the situations in which each word fits.', heroSub:'The app flow',
+  {title:'Milon Hai', cat:'Visual Identity \u2219 UI/UX \u2219 Branding', year:'2026', client:'Milon Hai', role:'Pattern Design, Merch', tools:'Illustrator, Photoshop', c1:'#ED0560', c2:'#FFDB5A', c3:'#2A52BE', c4:'#005F10', c5:'#F9C4D3', c6:'#EE4C01', ang:135, midFirst:true, midText:{title:'The Challenge', text:'Moving to a new country takes more than learning the language. Slang, tone and humor carry the culture, and Hebrew slang changes from the street to the office to the group chat. Yet dictionaries and translation apps only translate words and leave out the context. New immigrants in Israel can learn what a word means and still not know how it sounds, who says it, or when it is right to say it. So they stay a step outside everyday conversations, and the cultural gap shows up in small moments at work, with neighbors and with friends. There are no tools built to teach the local street, only the words themselves.', media:'milon-hai-landing-flow.mp4', mediaFirst:true}, img:'milon-hai-cover.webp', heroVideo:'milon-hai-flow-2.mp4', heroVideoPoster:'milon-hai-flow-poster.jpg', heroVideoCompact:true, heroVideo2:'milon-hai-flow-2-2.mp4?v=2', heroVideoSide:true, heroCaption:'The Solution', heroText:'Milon Hai is an app that works as a social and experiential platform, letting users \u2018collect\u2019 the Israeli street, from coffee shop slang to workplace expressions. It goes beyond literal translation and gives the full cultural context: the tone, the humor, and the situations in which each word fits.', heroSub:'The app flow',
    moodboard:{dir:'milon-hai-moodboard/', aspect:5199/3152, caption:'', items:[["x-pavement.webp",0.1215,0.298,0.173,1],["x-lollipop.webp",0.705,0.358,0.143,2],["x-beach.webp",0.848,0.273,0.152,3],["m26.webp",0.2955,0.0387,0.2424,4],["m00.webp",0.1407,0.6471,0.2481,5],["m27.webp",0.0516,-0.0001,0.1473,6],["m19.webp",0.5401,0.0387,0.1646,7],["m22.webp",0.7728,0.5644,0.1506,8],["m21.webp",0.7078,0.0661,0.1582,9],["m11.webp",0.2218,0.4885,0.1883,10],["m23.webp",0.0615,0.6496,0.1438,11],["m02.webp",0.5988,0.4002,0.1058,12],["m24.webp",0.3668,0.8359,0.1484,13],["m28.webp",0.201,0.0589,0.1023,14],["m17.webp",0.5099,0.6175,0.1666,15],["m10.webp",0.4874,0.4269,0.1119,16],["m05.webp",0.0717,0.5029,0.1124,17],["m20.webp",0.6015,0.8234,0.123,18],["m08.webp",0.0,0.3302,0.1205,19],["m25.webp",0.3826,0.5983,0.1303,20],["m07.webp",0.281,0.4123,0.1301,21],["m06.webp",0.6764,0.71,0.096,22],["m14.webp",0.5293,0.7659,0.1236,23],["m04.webp",0.7046,0.5648,0.0907,24],["m09.webp",0.3983,0.4123,0.0883,25],["m18.webp",0.1738,0.4854,0.0784,26],["m13.webp",0.6373,0.7658,0.1201,27],["m15.webp",0.5098,0.8551,0.1144,28],["m16.webp",0.3983,0.7512,0.1254,29],["m01.webp",0.0786,0.196,0.1192,30],["m03.webp",0.7157,0.8461,0.0713,31],["m12.webp",0.6545,0.633,0.0856,32]]}, stickerRoll:{dir:'milon-hai-stickers/', count:30}, // [file, left, top, width (fractions of the board), z-index]
    bigImgCaption:'Visual Language', bigText:'Milon Hai\u2019s visual language brings the Israeli street into the app. It draws its inspiration from old Israeli magazines, nostalgic objects, and the things that feel most Israeli.', hat3dMini:true,
    hat3d:{model:'milon-hai-hat-model.js?v=6', texture:'milon-hai-hat-pattern.jpg?v=4', textureScript:'milon-hai-hat-pattern.js?v=4', poster:'milon-hai-hat-cutout.webp'},
    brandColors:['#EE4C01','#9ACDFF','#F9C4D3','#005F10','#FFDB5A','#2A52BE','#EC0760','#FBFAF6','#000000'],
    lead:'\u2018Milon Hai\u2019 is a concept app developed around a gap we identified among new immigrants in Israel: the lack of tools that teach the actual cultural context of local slang. Existing dictionaries and translation apps explain what a word means, but not how it sounds, who says it, or when it fits. The project turns that gap into a visual identity and an app experience that make learning the Israeli street feel playful, colorful, and social.',
    body:[]},
-  {title:'Sensitive Weather', indexImg:'sensitive-weather-sw-index.png', indexSize:'min(32vw,420px)', cat:'UI/UX \u2219 App Design', year:'2026', client:'', role:'', tools:'', c1:'#8C9FFF', c2:'#EAEAE8', c3:'#707070', c4:'#0A0A0A', ang:150, img:'sensitive-weather-sw-hero.jpg', heroImg:'sensitive-weather-sw-hero.jpg',
+  {title:'Sensitive Weather', indexImg:'sensitive-weather-index.webp', indexSize:'min(32vw,420px)', cat:'UI/UX \u2219 App Design', year:'2026', client:'', role:'', tools:'', c1:'#8C9FFF', c2:'#EAEAE8', c3:'#707070', c4:'#0A0A0A', ang:150, img:'sensitive-weather-sw-hero.jpg', heroImg:'sensitive-weather-sw-hero.jpg',
    midText:{title:'The Challenge', text:'Standard weather apps typically focus on temperature, precipitation, and cloud coverage. However, for individuals suffering from environmental sensitivities, such as allergies to pollen, dust, or mold, a \u201Csunny and beautiful day\u201D can often pose a high risk and cause significant physical discomfort. The challenge was to shift the forecast focus from general meteorological data to personalized, health-impacting information.'},
    textAfter:{title:'Visual Language',
      intro:'The visual concept centers around \u201Cvisualizing the invisible.\u201D In order to represent microscopic allergens like pollen and dust, we developed a unique graphic language that translates invisible threats into tangible UI elements:',
@@ -1992,23 +1937,16 @@ const ALLWORKS_ALL = [
    lead:'Sensitive Weather is a specialized weather application designed to empower individuals with environmental and respiratory sensitivities.',
    body:['Looking beyond traditional meteorological forecasts, the app translates invisible environmental threats, such as pollen, dust, and mold, into personalized, health-impacting insights and actionable daily advice.',
      'By combining a visually organic, texture-driven language with customizable sensitivity profiles and community-sourced reporting, Sensitive Weather helps users proactively manage their well-being and safely navigate their changing environments.']},
-  {title:'Digital Nomads', indexImg:'digital-nomads-dn-index.png', indexSize:'min(19vw,250px)', cat:'Digital Illustration', year:'2026', client:'Editorial', role:'Illustration', tools:'Procreate, Illustrator', c1:'#e5ebfd', c2:'#6386f7', c3:'#3d5499', c4:'#ee9d81', c5:'#c96470', ang:120, mobileCompactImages:true, img:'digital-nomads.jpg', heroImg:'digital-nomads-hero.png', heroImgWidth:'85%', rowCaption:'Screen Examples',
-   img1:'digital-nomads-shot-1.png', img2:'digital-nomads-shot-2.png', img3:'digital-nomads-shot-3.png', imgRow:true,
-   img4:'digital-nomads-shot-4.png', img5:'digital-nomads-shot-5.png', img6:'digital-nomads-shot-6.png',
-   strip:['digital-nomads-strip-1.png','digital-nomads-strip-2.png','digital-nomads-strip-3.png','digital-nomads-strip-4.png','digital-nomads-strip-5.png','digital-nomads-strip-6.png','digital-nomads-strip-7.png'], stripCaption:'Icons',
+  {title:'Digital Nomads', indexImg:'digital-nomads-dn-index.png', indexSize:'min(19vw,250px)', cat:'Digital Illustration', year:'2026', client:'Editorial', role:'Illustration', tools:'Procreate, Illustrator', c1:'#e5ebfd', c2:'#6386f7', c3:'#3d5499', c4:'#ee9d81', c5:'#c96470', ang:120, mobileCompactImages:true, img:'digital-nomads-cover.webp', heroImg:'digital-nomads-hero.webp', heroImgWidth:'85%', rowCaption:'Screen Examples',
+   img1:'digital-nomads-screen-1.webp', img2:'digital-nomads-screen-2.webp', img3:'digital-nomads-screen-3.webp', imgRow:true,
+   img4:'digital-nomads-screen-4.webp', img5:'digital-nomads-screen-5.webp', img6:'digital-nomads-screen-6.webp',
+   strip:['digital-nomads-illustration-1.webp','digital-nomads-illustration-2.webp','digital-nomads-illustration-3.webp','digital-nomads-illustration-4.webp','digital-nomads-strip-5.png','digital-nomads-strip-6.png','digital-nomads-illustration-7.webp'], stripCaption:'Icons',
    lead:'This project features a series of illustrations created for an app designed for the digital nomad community. The remote work lifestyle brings freedom, but also a daily struggle with uncertainty: finding the fastest Wi-Fi, an available power outlet, and a quiet environment.',
    body:['The goal of these illustrations was to create a visual language that conveys reliability, a sense of community, and efficiency. The illustrations guide the user throughout their experience - from the onboarding screens to the Explore section, which allows them to discover new workspaces by category - making the interface inviting and intuitive.','Through its illustrative style, the project demonstrates how the app transforms the frustrating task of finding a workspace into a simple, effortless, and community-driven experience.']},
-  {title:'VOUCH', hidden:true, cat:'UI/UX · App Design · Digital Product', year:'2026', client:'Vouch', role:'Product Design', tools:'Figma', c1:'#93a7d7', c2:'#df5958', c3:'#e2aa91', c4:'#e7ccae', c5:'#d2a59c', ang:150, img:'vouch.jpg',
-   heroVideo:'vouch-flow.mp4', heroVideoCompact:true, heroCaption:'app flow',
-   rowCaption:'Screen Samples',
-   img1:'vouch-shot-1.png', img2:'vouch-shot-2.png', img3:'vouch-shot-3.png', imgRow:true,
-   bigImg:'vouch-watch.png', bigImgCaption:'Watch experience',
-   lead:'Vouch is a UX/UI design concept for a social habit-building app, developed during an intensive one-week design sprint at UX studio at Bezalel to explore how shared accountability can overcome the limitations of individual discipline.',
-   body:['By linking the progress of two partners through a “shared streak” mechanism, the app transforms habit-tracking into a social commitment, featuring a unique “Forgiveness Loop” for missed days and a peer-rating system to foster reliability.','Through user research, rapid wireframing, and a vibrant, emotional interface, Vouch merges psychological insights with intuitive interaction design, turning mundane daily routines into a meaningful and supportive social ritual.']},
-  {title:'Netflix Dating', indexImg:'netflix-dating-nd-index.png?v=2', indexSize:'min(28vw,400px)', cat:'Illustration / Editorial', year:'2025', client:'Netflix', role:'Illustration', tools:'Procreate, Illustrator', c1:'#e13426', c2:'#220c0b', c3:'#f7eedc', c4:'#f3d1c3', c5:'#e8867b', ang:135, img:'netflix-dating.jpg', heroImg:'netflix-dating-hero.png',
-   img1:'netflix-dating-shot-1.png', img2:'netflix-dating-shot-2.png', img3:'netflix-dating-shot-3.png', imgRow:true,
-   img4:'netflix-dating-shot-4.png', img5:'netflix-dating-shot-5.png', img6:'netflix-dating-shot-6.png',
-   img7:'netflix-dating-shot-7.png', img8:'netflix-dating-shot-8.png', img9:'netflix-dating-shot-9.png',
+  {title:'Netflix Dating', indexImg:'netflix-dating-index.webp?v=2', indexSize:'min(28vw,400px)', cat:'Illustration / Editorial', year:'2025', client:'Netflix', role:'Illustration', tools:'Procreate, Illustrator', c1:'#e13426', c2:'#220c0b', c3:'#f7eedc', c4:'#f3d1c3', c5:'#e8867b', ang:135, img:'netflix-dating-cover.webp', heroImg:'netflix-dating-hero.webp',
+   img1:'netflix-dating-screen-1.webp', img2:'netflix-dating-screen-2.webp', img3:'netflix-dating-screen-3.webp', imgRow:true,
+   img4:'netflix-dating-screen-4.webp', img5:'netflix-dating-screen-5.webp', img6:'netflix-dating-screen-6.webp',
+   img7:'netflix-dating-screen-7.webp', img8:'netflix-dating-shot-8.png', img9:'netflix-dating-screen-9.webp',
    lead:'The concept was born from the desire to take “Netflix and Chill” and turn it into a meaningful dating experience. Based on the idea that our favorite movies and series tell our story better than any bio, the app uses Netflix’s famous algorithm to find matches based on shared taste.',
    body:['To capture the romantic, nostalgic essence of classic cinema, I developed a unique illustrative language for the interface. By adapting iconic movie scenes and featuring them with contemporary, diverse characters, the illustrations bridge the gap between silver-screen magic and modern-day connection.']},
   {title:'Align', indexImg:'align-align-squares.png', indexSize:'min(15vw,210px)', cat:'Speculative interface', year:'2026', client:'Bezalel Academy, Visual Communication, Year 4', role:'Course: Meaningful Interaction', tools:'Web (HTML, CSS, JavaScript, Canvas) \u00B7 Live data via Google Sheets', c1:'#E8619E', c2:'#5B3FC4', c3:'#0E9F6E', c4:'#141414', c5:'#F1EFEA', ang:140, siteLink:'https://avivcohendesign.github.io/just-right/', img:'align-align-icon.png', heroImg:'align-screen-board.jpg',
@@ -2016,25 +1954,8 @@ const ALLWORKS_ALL = [
    bigImg:['align-highschool-wall.jpg','align-highschool-canvas.jpg','align-highschool-floor.jpg'], bigImgRowFrom:1, bigImgRowCount:2, bigImgCaption:'The high-school project', bigText:'Align began long before this course, with a project I made as a high-school student. I’ve lived with OCD since I was a child, and for as long as I can remember my head has been full of shapes: a circle split slightly off its axis, a line with a small break in it, one square out of place in a grid. Shapes that had to be put in order. No one else could see them, but they were always there. I wanted people to understand what I was living with, so I took the images I’d carried in my head since childhood and painted them, about thirty shapes, each on its own small canvas, hung together on a wall. It was the first time I brought them out into the world.',
    endText:{title:'The archive', text:'Every game becomes part of a shared archive, which places each board by how straight it objectively was against how “right” it subjectively felt to the person who played it. In this way, one person\'s experience is shown alongside everyone else\'s.',media:'align-screen-archive.jpg'},
    lead:'Align is a speculative web interface that lets people experience OCD (obsessive-compulsive disorder) from the inside, instead of observing it from the outside. It\'s a game about the gap between what is straight and what feels "right." You’re shown a board of slightly crooked shapes and asked to fix them until they feel right, but that feeling never fully arrives. The board keeps shifting, and intrusive thoughts demand one more touch, and then another. The name Align comes from the act at the heart of the game: aligning again and again, trying to reach that moment of “just right,” a moment that never comes.', body:[]},
-  {title:'rootea', hidden:true, cat:'Branding / Packaging', year:'2024', client:'rootea', role:'Brand Identity, Packaging', tools:'Illustrator, Photography', c1:'#605a5b', c2:'#a68d86', c3:'#dcd9d6', c4:'#7c5952', c5:'#5d6048', ang:125, pageBg:'#1D4A36', pageDark:true, masonryGrid:true, masonryColumns:1, rowCaption:'THE PACKAGING', img:'rootea-detail.jpg', heroImg:'rootea-detail.jpg', heroImgWidth:'100%', img1:'rootea.jpg',
-   img2:'rootea-tea-bag.jpg',
-   strip:['rootea-social-1.jpg','rootea-social-2.jpg'], stripCaption:'Social', stripSocial:true,
-   bigImg:['rootea-bts-1.jpg', 'rootea-bts-2.jpg', 'rootea-bts-frame.png', 'rootea-bts-layout.png'], bigImgRowFrom:0, bigImgRowCount:2, bigImgCaption:'Behind the scenes - building the brand',
-   lead:'‘rootea’ is a new medicinal mushroom tea brand. It aims to provide an alternative approach to managing mental health struggles, offering a departure from the traditional medication experience.',
-   body:['The visual identity draws inspiration from the organic forms, unique shapes, and delicate color palettes of the medicinal mushrooms themselves.']},
-  {title:'GRUNGE', hidden:true, cat:'Editorial / Zine', year:'2025', client:'Grunge Zine', role:'Editorial Design, Art Direction', tools:'InDesign, Illustrator', c1:'#f83500', c2:'#f6e011', c3:'#ec0b4b', c4:'#5bcc18', c5:'#1a0f0a', ang:150, img:'grunge.jpg', heroVideo:'grunge-hero.mp4', img1:'grunge.jpg', img2:'grunge-bd-2.jpg', imgPair:true,
-   lead:'Booklet, poster, and website design centered around the ‘Grunge’ Wikipedia entry, utilizing typography to create a layered reading experience.',
-   body:['The project integrates the encyclopedic definitions with imagery from the grunge scene, employing a distinct grunge aesthetic.','The poster and website extend this typographic language, serving as an invitation to the booklet’s launch event.']},
-  {title:'Archive', hidden:true, cat:'Miscellaneous', year:'', client:'', role:'', tools:'', c1:'#8a8a92', c2:'#c9c2b0', ang:120, isArchive:true,
-   archiveImages:[
-     {title:'Who Murdered Grandma?', images:['archive-1.jpg','archive-2.jpg','archive-3.jpg','archive-13.jpg']},
-     {title:'Raash (Noise)', images:['archive-4.jpg','archive-5.jpg','archive-6.jpg','archive-24.jpg','archive-25.jpg','archive-23.jpg']},
-     {title:'Alice in Wonderland', images:['archive-15.jpg','archive-16.jpg','archive-17.jpg','archive-18.jpg','archive-19.jpg','archive-20.jpg','archive-21.jpg','archive-22.jpg']}
-   ],
-   lead:'A loose collection of smaller pieces and one-offs that didn’t need a page of their own.',
-   body:[]},
 ];
-// projects flagged hidden:true are kept here but not shown - delete the flag to bring one back
+// add hidden:true to a project to take it off the site
 const ALLWORKS = ALLWORKS_ALL.filter(p => !p.hidden);
 
 /* ---------- fix: <video> with height:auto can keep a stale/default aspect ratio
@@ -2046,99 +1967,6 @@ document.getElementById('project').addEventListener('loadedmetadata', (e)=>{
     v.style.aspectRatio = v.videoWidth + ' / ' + v.videoHeight;
   }
 }, true);
-
-/* ---------- favorite works: a fanned stack of cards, empty at first, that build in
-   one by one as the section scrolls into view, and can then be browsed by clicking ---------- */
-const favoritesStack = document.getElementById('favoritesStack');
-if(favoritesStack){
-  const FAVORITE_TITLES = ['Milon Hai', 'Maskit.code', 'Prism', 'Kodo'];
-  const favorites = FAVORITE_TITLES.map(t => ALLWORKS.find(p => p.title === t)).filter(Boolean);
-
-  favorites.forEach((p)=>{
-    const card = document.createElement('div');
-    card.className = 'fav-card';
-    card.style.background = thumb(p);
-    const label = document.createElement('span');
-    label.className = 'fav-label';
-    label.textContent = p.title;
-    card.appendChild(label);
-    favoritesStack.appendChild(card);
-  });
-
-  // wildishandco.co.uk-style card deck: each new card lands upright and front-and-center,
-  // and every card already shown recedes one notch further into a fan behind it -
-  // driven entirely by scroll position through the (tall, pinned) section.
-  // once a card is revealed it's also clickable: tap a card in the back to bring it to
-  // the front, tap the front card to open that project - a simple, tactile way to browse.
-  const favCards = [...favoritesStack.querySelectorAll('.fav-card')];
-  const favSection = document.getElementById('favorites');
-  let favShown = 0;
-  let favTicking = false;
-  let order = []; // front-to-back list of card indices currently revealed
-
-  function bringToFront(idx){
-    order = order.filter(x => x !== idx);
-    order.unshift(idx);
-  }
-
-  function layoutFavorites(){
-    favCards.forEach(card=>{ card.classList.remove('in'); card.style.transform = ''; card.style.zIndex = ''; });
-    order.forEach((idx, k)=>{
-      const card = favCards[idx];
-      const angle = -k * 7;
-      const offsetX = k * 16;
-      const offsetY = -k * 12;
-      const scale = Math.max(.82, 1 - k * .045);
-      card.classList.add('in');
-      card.classList.toggle('fav-front', k === 0);
-      card.style.zIndex = favCards.length - k;
-      card.style.transform = `translate(calc(-50% + ${offsetX}px), ${offsetY}px) rotate(${angle}deg) scale(${scale})`;
-    });
-  }
-
-  function updateFavorites(){
-    favTicking = false;
-    const rect = favSection.getBoundingClientRect();
-    const scrollable = rect.height - window.innerHeight;
-    const progress = scrollable > 0
-      ? Math.min(1, Math.max(0, -rect.top / scrollable))
-      : 0;
-    // whole deck builds up within a short scroll span, almost like a single scroll gesture
-    const eased = Math.max(0, (progress - 0.02) / 0.96);
-    const target = Math.min(favCards.length, Math.floor(eased * (favCards.length + 1)));
-    if(target === favShown) return;
-    if(target > favShown){
-      for(let i = favShown; i < target; i++){
-        // slow down just this card's first-ever entrance; browsing clicks stay snappy
-        const card = favCards[i];
-        card.style.transitionDuration = '.6s';
-        card.addEventListener('transitionend', ()=>{ card.style.transitionDuration = ''; }, {once:true});
-        bringToFront(i);
-      }
-    } else {
-      order = order.filter(idx => idx < target);
-    }
-    favShown = target;
-    layoutFavorites();
-  }
-
-  favCards.forEach((card, idx)=>{
-    card.addEventListener('click', ()=>{
-      if(!card.classList.contains('in')) return; // not revealed yet
-      if(order[0] === idx){
-        openProject(ALLWORKS.indexOf(favorites[idx]), ALLWORKS);
-      } else {
-        bringToFront(idx);
-        layoutFavorites();
-      }
-    });
-  });
-
-  window.addEventListener('scroll', ()=>{
-    if(!favTicking){ favTicking = true; requestAnimationFrame(updateFavorites); }
-  }, {passive:true});
-  updateFavorites();
-}
 
 const grid = document.getElementById('grid');
 const workPreview = document.getElementById('workPreview');
@@ -2273,25 +2101,19 @@ updateScrollProgress();
   if(!layer) return;
   if(canHover && window.innerWidth < 1000) return; // narrow desktop windows skip it
 
-  /* pull the trail images from ball-pit-images/ - drop whichever pictures you want in that
+  /* pull the trail images from trail/ - drop whichever pictures you want in that
      folder and list their filenames below. */
   const TRAIL_FILENAMES = [
-    '1.PNG', '2.png', '3.PNG', '55555.png', 'DSC03374.jpg', 'DSC03425.jpg',
-    'DSC04063 2.JPEG', 'Gemini_Generated_Image_baozn8baozn8baoz 10.png', 'Gemini_Generated_Image_c4o3wfc4o3wfc4o3.png',
-    'Group 442.png', 'Group 445.png', 'Group 57.png',
-    'Screenshot 2026-07-29 at 14.58.54.png', 'Screenshot 2026-07-29 at 14.59.04.png',
-    'Screenshot 2026-07-29 at 15.11.55.png', 'Screenshot 2026-07-30 at 22.04.14.png',
-    'Screenshot 2026-07-30 at 22.06.46.png', 'Untitled_Artwork 1.png', 'Untitled_Artwork 2.png',
-    'Untitled_Artwork 3.png', 'Untitled_Artwork 4 copy.png', 'Untitled_Artwork 4.png',
-    'Untitled_Artwork 5.png', 'Untitled_Artwork 8 1.png', 'Untitled_Artwork copy.png',
-    'grunge.jpg', 'kodo-hero.png', 'kodo-icon-button.png', 'kodo-icon-led.png',
-    'kodo-icon-network.png', 'kodo-icon-pi1.png', 'kodo-icon-pi2.png', 'kodo-icon-screen.png',
-    'kodo-icon-wires.png', 'maskit-cotton.png', 'maskit-poster-1.jpg',
-    'maskit-poster-2.jpg', 'maskit-poster-3.jpg', 'milon-hai.png', 'netflix-dating.png',
-    'prism.png', 'rootea.png', 'אליס .PNG', 'בלנסטון סטיקר ורוד.png',
-    'מוקאפ שעונים copy.png', 'סטיקר קרמבו.png', 'שלופפפפפ_Main.PNG'
+    'trail-01.webp', 'trail-02.webp', 'trail-03.webp', 'trail-04.webp', 'trail-05.webp', 'trail-06.webp',
+    'trail-07.webp', 'trail-08.webp', 'trail-09.webp', 'trail-10.webp', 'trail-11.webp', 'trail-12.webp',
+    'trail-13.webp', 'trail-14.webp', 'trail-15.webp', 'trail-16.webp', 'trail-17.webp', 'trail-18.webp',
+    'trail-19.webp', 'trail-20.webp', 'trail-21.webp', 'trail-22.webp', 'trail-23.webp', 'trail-24.webp',
+    'trail-25.webp', 'trail-26.webp', 'trail-27.webp', 'trail-28.webp', 'trail-29.webp', 'trail-30.webp',
+    'trail-31.webp', 'trail-32.webp', 'trail-33.webp', 'trail-34.webp', 'trail-35.webp', 'trail-36.webp',
+    'trail-37.webp', 'trail-38.webp', 'trail-39.webp', 'trail-40.webp', 'trail-41.webp', 'trail-42.webp',
+    'trail-43.webp', 'trail-44.webp', 'trail-45.webp', 'trail-46.webp', 'trail-47.webp'
   ];
-  const trailImages = TRAIL_FILENAMES.map(f => 'ball-pit-images/' + f);
+  const trailImages = TRAIL_FILENAMES.map(f => 'trail/' + f);
   let lastImg = null;
   function nextImage(){
     let pick;
@@ -2516,10 +2338,10 @@ updateScrollProgress();
   if(!list) return;
   list.className = 'wid-grid';
   const AREAS = [
-    ['UI / UX',      [['milon-hai-mh-media.png','Milon Hai','shot3'], ['milon-hai-mh-home.png','Milon Hai','shot3'], ['milon-hai-mh-stickers.png','Milon Hai','shot3']]],
+    ['UI / UX',      [['milon-hai-card-media.webp','Milon Hai','shot3'], ['milon-hai-card-home.webp','Milon Hai','shot3'], ['milon-hai-card-stickers.webp','Milon Hai','shot3']]],
     ['Interactive',  [['prism-wid-canvas.jpg','Prism'], ['prism-flow-poster.jpg','Prism']]],
     ['Branding',     [['maskit-code-wid-cotton.jpg','Maskit.code'], ['maskit-code-wid-brandbook.jpg','Maskit.code']]],
-    ['Illustration', [['digital-nomads-wid-screen-4.png','Digital Nomads','shot'], ['digital-nomads-wid-screen-3.png','Digital Nomads','shot']]]
+    ['Illustration', [['digital-nomads-card-2.webp','Digital Nomads','shot'], ['digital-nomads-card-1.webp','Digital Nomads','shot']]]
   ];
   const fan = [ {r:'-6deg', r2:'-10deg', x:'-22%', y:'-6px'}, {r:'6deg', r2:'9deg', x:'22%', y:'8px'} ];
   AREAS.forEach(([name, items], i)=>{
@@ -2571,7 +2393,7 @@ updateScrollProgress();
     h += `<div class="ph-layer edge" style="transform:translateZ(${z.toFixed(2)}px)"></div>`;
   }
   h += `<div class="ph-layer ph-front" style="transform:translateZ(${D}px)"><div class="ph-island"></div>
-    <div class="ph-screen ph-wall"><span class="ph-time">9:41</span><img src="aviv-phone.png" alt="Aviv Cohen"></div></div>`;
+    <div class="ph-screen ph-wall"><span class="ph-time">9:41</span><img src="aviv-phone.webp" alt="Aviv Cohen"></div></div>`;
   phone.innerHTML = h;
   stage.appendChild(phone);
   if(reduce){ phone.style.transform = 'rotateY(-18deg)'; return; }
@@ -2659,8 +2481,7 @@ updateScrollProgress();
     ['.work-row', 'View'],
     ['.wid-card img, .wid-pills a', 'Open'],
     ['.about-resume', 'Open'],
-    ['.site-link', 'Visit'],
-    ['.fav-card', 'View']
+    ['.site-link', 'Visit']
   ];
   const LINKS = 'a, button, [role="button"], [role="link"], .card, .proj-media img, .proj-media video, summary';
   function palette(el){
