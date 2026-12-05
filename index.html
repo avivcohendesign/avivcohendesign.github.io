@@ -294,6 +294,7 @@
     align-self:flex-start;margin-top:-.3rem}
   .work-title{font-family:var(--serif);font-style:normal;font-weight:400;
     font-size:clamp(1.7rem,3.8vw,3.1rem);letter-spacing:-.01em;transition:opacity .2s var(--ease),color .2s var(--ease)}
+  .work-soon{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,1.8vw,1.5rem);color:#F2C6DA;white-space:nowrap}
   .work-row:hover .work-title,.work-row:focus-visible .work-title{font-style:italic;color:var(--ink-soft)}
   .work-row:focus-visible,.back:focus-visible{outline:2px solid var(--ink-soft);outline-offset:4px}
   .work-preview{position:fixed;z-index:40;left:0;top:0;
@@ -359,6 +360,13 @@
   .pg-lb{position:fixed;inset:0;z-index:70;background:rgba(14,36,26,.94);display:none;align-items:center;justify-content:center;padding:3vmin;cursor:zoom-out}
   .pg-lb.open{display:flex;animation:viewIn .35s var(--ease) both}
   .pg-lb img,.pg-lb video{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  /* name of the piece: slides in on hover (always shown, smaller, on touch screens) */
+  .pg-label{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:.42rem .8rem;border-radius:999px;
+    background:rgba(241,241,239,.88);color:#1D4A36;font-family:var(--body);font-size:.8rem;font-weight:500;line-height:1.2;
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);pointer-events:none;
+    opacity:0;transform:translateY(8px);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+  .pg-item:hover .pg-label{opacity:1;transform:none}
+  @media(hover:none){.pg-label{opacity:1;transform:none;left:6px;bottom:6px;max-width:calc(100% - 12px);padding:.25rem .55rem;font-size:.62rem}}
   .pg-badge{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:.45rem;
     padding:.5rem .95rem;border-radius:999px;background:#FFBF00;color:#1D4A36;
     font-family:var(--body);font-weight:700;font-size:.85rem;line-height:1}
@@ -551,6 +559,9 @@
     font-size:.8rem;z-index:2;pointer-events:none;padding:0 1rem}
   @media(max-width:880px){.patch-node{font-size:.78rem;padding:.75rem 1rem}.patch-node.src{left:5%}.patch-node.dst{right:5%}}
   /* a short text section between the images (e.g. "The Challenge") */
+  .proj-coming{min-height:42vh;display:flex;align-items:center;justify-content:center;gap:.28em;font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.2vw,3.6rem);line-height:1;color:#1D4A36;text-align:center;
+    border:1px solid rgba(29,74,54,.25);border-radius:18px}
+  .proj-coming em{font-style:italic}
   .proj-textblock-p{font-family:var(--body);font-size:1.02rem;line-height:1.65;color:var(--ink);max-width:none;margin:0}
   .proj-dark-accent .proj-textblock-p{color:#1D4A36}
   .proj-row-text{margin:-.4rem 0 .4rem}
@@ -1000,7 +1011,7 @@
     <!-- WHAT I DO -->
     <section class="section" id="whatido">
       <div class="wid-inner">
-        <div class="wid-title magnetic-title">My Favorites</div>
+        <div class="wid-title magnetic-title">Favorite Works</div>
         <div id="widList"></div>
       </div>
     </section>
@@ -1238,32 +1249,32 @@ const obs = new IntersectionObserver((entries)=>{
 /* PLAYGROUND - add items to this list (order = reading order across the columns).
    r = height / width of the item (keeps the columns balanced); span:2 makes an item two columns wide. Optional link:'https://...' adds a yellow "Watch" badge. */
 const PLAYGROUND = [
-  {src:'playground/videos/kids-book-animation.mp4', r:.798},
-  {src:'playground/images/alice-1.webp', r:.551, span:2},
-  {src:'playground/images/alice-2.webp', r:.992},
-  {src:'playground/videos/poster-motion.mp4', r:1.25},
-  {src:'playground/images/grandma-cards.webp', r:.749},
-  {src:'playground/images/grunge-zine-1.webp', r:.847},
-  {src:'playground/images/grandma-board-game.webp', r:.75},
-  {src:'playground/images/card-jack.webp', r:1.398},
-  {src:'playground/images/grunge-zine-2.webp', r:.667},
-  {src:'playground/images/painting-1.webp', r:.698},
-  {src:'playground/images/painting-2.webp', r:.698},
-  {src:'playground/images/ny-guide.webp', r:1.414},
-  {src:'playground/images/prague-guide.webp', r:1.414},
-  {src:'playground/images/book-hands.webp', r:1.165},
-  {src:'playground/images/book-spread.webp', r:.741},
-  {src:'playground/images/book-binding.webp', r:.666},
-  {src:'playground/images/zine-spread.webp', r:.685},
-  {src:'playground/images/poster.webp', r:.707},
-  {src:'playground/images/rootea-teabags.webp', r:.649},
-  {src:'playground/images/rootea-bag.webp', r:1.334},
-  {src:'playground/images/raash-books.webp', r:.641},
-  {src:'playground/images/brochure-fold.webp', r:.542},
-  {src:'playground/images/vouch-watch.webp', r:.876},
-  {src:'playground/images/rootea-pattern.webp', r:1.334},
-  {src:'playground/images/panorama-illustration.webp', r:.481},
-  {src:'playground/images/alice-3.webp', r:1.544},
+  {src:'playground/videos/kids-book-animation.mp4', r:.798, title:'Illustrated story · Animation'},
+  {src:'playground/images/alice-1.webp', r:.551, span:2, title:'Alice in Wonderland · 3D'},
+  {src:'playground/images/alice-2.webp', r:.992, title:'Alice in Wonderland · 3D'},
+  {src:'playground/videos/poster-motion.mp4', r:1.25, title:'Poster · Motion'},
+  {src:'playground/images/grandma-cards.webp', r:.749, title:'Who Murdered Grandma? · Board game'},
+  {src:'playground/images/grunge-zine-1.webp', r:.847, title:'Grunge · Zine'},
+  {src:'playground/images/grandma-board-game.webp', r:.75, title:'Who Murdered Grandma? · Board game'},
+  {src:'playground/images/card-jack.webp', r:1.398, title:'Playing card · Illustration'},
+  {src:'playground/images/grunge-zine-2.webp', r:.667, title:'Grunge · Zine'},
+  {src:'playground/images/painting-1.webp', r:.698, title:'Painting'},
+  {src:'playground/images/painting-2.webp', r:.698, title:'Painting'},
+  {src:'playground/images/ny-guide.webp', r:1.414, title:'New York for Sleep Lovers · Illustration'},
+  {src:'playground/images/prague-guide.webp', r:1.414, title:'Prague for Sleep Lovers · Illustration'},
+  {src:'playground/images/book-hands.webp', r:1.165, title:'Book design'},
+  {src:'playground/images/book-spread.webp', r:.741, title:'Book design'},
+  {src:'playground/images/book-binding.webp', r:.666, title:'Book design'},
+  {src:'playground/images/zine-spread.webp', r:.685, title:'Zine · Editorial'},
+  {src:'playground/images/poster.webp', r:.707, title:'Typographic poster'},
+  {src:'playground/images/rootea-teabags.webp', r:.649, title:'rootea · Packaging'},
+  {src:'playground/images/rootea-bag.webp', r:1.334, title:'rootea · Packaging'},
+  {src:'playground/images/raash-books.webp', r:.641, title:'Raash (Noise) · Book design'},
+  {src:'playground/images/brochure-fold.webp', r:.542, title:'Folded brochure'},
+  {src:'playground/images/vouch-watch.webp', r:.876, title:'Vouch · Watch app'},
+  {src:'playground/images/rootea-pattern.webp', r:1.334, title:'rootea · Pattern'},
+  {src:'playground/images/panorama-illustration.webp', r:.481, title:'Panorama · Illustration'},
+  {src:'playground/images/alice-3.webp', r:1.544, title:'Alice in Wonderland · 3D'},
 ];
 (function(){
   const grid = document.getElementById('pgGrid');
@@ -1278,6 +1289,7 @@ const PLAYGROUND = [
     if(it.link){ el.href = it.link; el.target = '_blank'; el.rel = 'noopener'; }
     el.innerHTML = '<div class="pg-paper">' + (isVid ? `<video src="${it.src}" muted loop playsinline preload="metadata"></video>` : `<img src="${it.src}" alt="${it.alt||''}" loading="lazy">`)
       + (it.link ? `<span class="pg-badge"><svg viewBox="0 0 10 10"><path d="M1 0l9 5-9 5z"/></svg>${it.label||'Watch'}</span>` : '')
+      + (it.title ? `<span class="pg-label">${it.title}</span>` : '')
       + '</div>';
     if(!it.link) el.addEventListener('click', ()=>openLb(it.src, isVid));
     if(isVid) vio.observe(el.querySelector('video'));
@@ -1294,7 +1306,7 @@ const PLAYGROUND = [
   items.forEach(({el})=>{ grid.appendChild(el); io.observe(el); });
   function layout(){
     const W = grid.clientWidth; if(!W) return;
-    const n = window.innerWidth<=560 ? 1 : window.innerWidth<=900 ? 2 : 3, gap = 20;
+    const n = window.innerWidth<=900 ? 2 : 3, gap = window.innerWidth<=560 ? 10 : 20;   // phones get a 2-column grid too
     const cw = (W - gap*(n-1))/n, hs = new Array(n).fill(0);
     items.forEach(({el,r,span})=>{
       const sp = Math.min(span||1, n), w = cw*sp + gap*(sp-1);
@@ -1536,6 +1548,10 @@ function openProject(id, list){
     heroEl.innerHTML = `<img src="${p.heroImg}" alt="${p.title}"${heroImgStyle}>`;
   } else {
     setProjImg(heroEl, p.img, thumb(p), p.title);
+  }
+  if(p.comingSoon){   // project page not ready yet: just a big "Coming soon" where the media goes
+    heroEl.classList.remove('grad'); heroEl.style.background = 'none';
+    heroEl.innerHTML = '<div class="proj-coming"><span>Coming</span><em>soon</em></div>';
   }
   setCaption('pHeroCap', p.heroCaption);
   const cap2Text = document.getElementById('pCap2Text');
@@ -1881,14 +1897,6 @@ document.addEventListener('keydown',(e)=>{
 
 /* ---------- MY WORKS PAGE (separate page, grid of 10) ---------- */
 const ALLWORKS_ALL = [
-  {title:'Unfiled', wideLeft:true, siteLinks:[['#','View the archive'],['#','View the tool']], cat:'Speculative Interface \u2219 UI/UX', year:'', client:'', role:'', tools:'', c1:'#E8B4CB', c2:'#2B2A29', ang:140, midFirst:true,
-   midText:{title:'The Problem', text:'AI answers are built from data in which women are underrepresented, so the default they produce is often male. These gaps are hard to notice because the answer sounds confident and complete. The people who are affected can’t see what is missing, and nobody keeps a record of where it happens.\n\nMy goal: to make the absence visible. I want a person to see, in the moment they read an AI answer, what it leaves out, and I want the gaps to be documented in one place, so the pattern becomes clear and can’t be dismissed as a one-off mistake.',media:'unfiled-hero.webp', mediaFirst:true},
-   img:'unfiled-index.webp', heroImg:'unfiled-home.webp', heroCaption:'The Solution', heroText:'I designed two connected parts: an archive that documents the gaps, and an extension that surfaces them while you use the AI. The extension doesn’t rewrite the AI’s answer. It places the correction beside it, so you can compare what was said with what was left out. Seeing the original and the correction side by side is the point.',
-   bigImg:['unfiled-map.webp','unfiled-topics.webp','unfiled-folder.webp','unfiled-unfiled-extension.jpg'],
-   bigImgSubCaptions:['The map - kinds of gap','Inside the topics','A topic folder - Women inventors','The extension - Default, a fictional AI'],
-   bigImgCaption:'Inside the archive',
-   textAfter:{title:'How it works', points:[['The archive','The archive is organized by topic, from medicine and law to history, work and technology. Each topic holds the real AI answers I collected, the missing piece, and sources that back it up: articles, reports and original documents. Topics are grouped into kinds of gap, such as absence, historical erasure, male default, stereotype filling, dismissal, different answers and compounded gaps, where gender meets race, age or disability. You can open a topic like a folder and read it, or zoom out into one map where related topics sit close together and are connected across categories.'],['The tool','The tool is a browser extension that works beside a regular AI chat. When you ask a question the archive already covers, it flags the gap in the answer and shows what is missing and where it comes from, with a link to the topic in the archive. When the question isn’t covered, you can add it to the archive. The extension turns the archive from a place you visit into something that works at the moment the gap appears.']]},
-   lead:'Unfiled is a speculative interface that makes the gender gaps in AI answers visible, and fixable. When you ask an AI a question, the answer often reads as complete, but it quietly leaves women out: a heart attack described by male symptoms, a crash test dummy that is always a man, a history of invention with no inventors who are women. Unfiled does two things. It is an archive that collects these gaps topic by topic, with the real answers ChatGPT, Gemini and Meta AI gave and the sources that fill what they left out. And a tool that brings the archive back into the moment of asking, as an extension that sits next to the AI\u2019s answer and shows what it missed, without overwriting the answer itself. The result is an interface where the gap stops being a silence and becomes something you can see, read and trace to its source.', body:[]},
   {title:'Kodo', bottomImg:'kodo-kodo-console.jpg', workPreviewVideo:['kodo-phone-flow.mp4?v=2'], cat:'Visual Identity \u2219 UI/UX', year:'2026', client:'KODO', role:'Brand Identity, Packaging', tools:'Figma, Illustrator', c1:'#afd3e4', c2:'#6297d8', c3:'#f09035', c4:'#e4542d', c5:'#4da34e', c6:'#ee7cb1', c7:'#f0ebe0', ang:130, midFirst:true,
    midText:{title:'The Challenge', text:'Kids spend hours on screens every day - in 2021, tweens averaged about 5.5 hours and teens about 8.5 hours of entertainment screen use a day - yet almost all of that time is spent consuming, and only a small share goes to creating anything (Common Sense Media). Screens keep turning kids into users instead of makers, and keep them apart instead of together.', media:'kodo-kodo-hero-video.mp4', mediaFirst:true},
    img:'kodo-cover.webp', heroMacbook:true, heroVideo:'kodo-desktop-flow.mp4', heroVideoPoster:'kodo-desktop-flow-poster.jpg', heroCaption:'The Solution', heroText:'With KODO, kids set up their own cyber decks and build their own games to play on them, returning a sense of agency and ownership over tech that we haven\u2019t had since the days of retro arcades. Our vision is for classrooms to be full of students swapping decks and comparing games so screens don\u2019t keep isolating us, but rather bring back creativity and community.', heroSub:'The desktop building interface', heroExtra:{src:'kodo-phone-flow.mp4?v=2', src2:'kodo-phone-flow-2.mp4', first:true}, img2:'kodo-cover.webp', img2Caption:'The full Cyber Deck Creative Kit', img2Text:'The kit takes KODO off the screen. Each kid designs their own cyber deck, from the cards to the box, so the game they build on the computer becomes something physical they can hold, show off, and swap with friends.',
@@ -1918,7 +1926,7 @@ const ALLWORKS_ALL = [
      points:[['Patch Cables','Every connection is a white cable with a metal jack plug. Dragging a cable from one input to another is how users build their visual, so the act of creating feels like wiring a modular synthesizer.'],
        ['Glass on Dark','Frosted glass cards float over a near-black stage, keeping the focus on the colorful visuals and making the interface feel like a dimly lit studio at night.'],
        ['Color as Sound','The palette of red, deep blue and purple glows, pulses and blends like light reacting to music, so color always feels alive and connected to the track.']],
-     hint:'Try it: drag the cable from Sound into Visual.'}}, c1:'#FF1907', c2:'#000EA7', c3:'#671590', c4:'#000000', c5:'#ffffff', ang:160, siteLinks:[['prism-canvas.html','Try the canvas']], img:'prism-laptop.webp?v=3', heroVideo:'prism-flow-1.mp4', heroVideoPoster:'prism-flow-poster.jpg', heroCaption:'The Solution', heroText:'Prism lets them turn a song into a moving visual on their own.',
+     hint:'Try it: drag the cable from Sound into Visual.'}}, c1:'#FF1907', c2:'#000EA7', c3:'#671590', c4:'#000000', c5:'#ffffff', ang:160, /* link hidden for now: siteLinks:[['prism-canvas.html','Try the canvas']], */ img:'prism-laptop.webp?v=3', heroVideo:'prism-flow-1.mp4', heroVideoPoster:'prism-flow-poster.jpg', heroCaption:'The Solution', heroText:'Prism lets them turn a song into a moving visual on their own.',
    midFirst:true,
    midText:{title:'The Challenge', text:'Independent artists often have no budget, studio, or designer - yet every song needs a moving visual. On Spotify, adding a high-quality Canvas (the looping video behind a track) has increased streams by up to 120% and saves by up to 114% (Spotify for Artists). Without one, a release competes with nothing more than a still cover. And promotion is already a loss for most: 75% of self-releasing musicians who pay for promotion don\u2019t earn that money back.', media:'prism-promo.mp4', mediaFirst:true},
    img1:'prism-flow-2-2.mp4', img1Text:'The user experience is built around the metaphor of a modular synthesizer / patch cables: the user \u201Cconnects cables\u201D between different inputs - image, color, texture, mood, lyrics - into a canvas, and everything feeds into the visual.', img2:'prism-flow-2.mp4', img2Caption:'Your DROP visual is ready', img2Text:'The conceptual core is \u201CAlbum DNA\u201D: each album gets a single, unified generative visual identity, and every song inherits its own variation from it - so all the tracks feel like one family without being identical. Living covers for every track.',
@@ -1965,6 +1973,18 @@ const ALLWORKS_ALL = [
    bigImg:['align-highschool-wall.jpg','align-highschool-canvas.jpg','align-highschool-floor.jpg'], bigImgRowFrom:1, bigImgRowCount:2, bigImgCaption:'The high-school project', bigText:'Align began long before this course, with a project I made as a high-school student. I’ve lived with OCD since I was a child, and for as long as I can remember my head has been full of shapes: a circle split slightly off its axis, a line with a small break in it, one square out of place in a grid. Shapes that had to be put in order. No one else could see them, but they were always there. I wanted people to understand what I was living with, so I took the images I’d carried in my head since childhood and painted them, about thirty shapes, each on its own small canvas, hung together on a wall. It was the first time I brought them out into the world.',
    endText:{title:'The archive', text:'Every game becomes part of a shared archive, which places each board by how straight it objectively was against how “right” it subjectively felt to the person who played it. In this way, one person\'s experience is shown alongside everyone else\'s.',media:'align-screen-archive.jpg'},
    lead:'Align is a speculative web interface that lets people experience OCD (obsessive-compulsive disorder) from the inside, instead of observing it from the outside. It\'s a game about the gap between what is straight and what feels "right." You’re shown a board of slightly crooked shapes and asked to fix them until they feel right, but that feeling never fully arrives. The board keeps shifting, and intrusive thoughts demand one more touch, and then another. The name Align comes from the act at the heart of the game: aligning again and again, trying to reach that moment of “just right,” a moment that never comes.', body:[]},
+  {title:'Unfiled', wideLeft:true, cat:'Speculative Interface \u2219 UI/UX', year:'', client:'', role:'', tools:'', c1:'#E8B4CB', c2:'#2B2A29', ang:140, comingSoon:true, img:'unfiled-index.webp',
+   /* the full project page is kept here for later, but not shown: move these fields back out of savedContent to restore it
+      (also restore: siteLinks:[['#','View the archive'],['#','View the tool']], midFirst:true) */
+   savedContent:{
+   midText:{title:'The Problem', text:'AI answers are built from data in which women are underrepresented, so the default they produce is often male. These gaps are hard to notice because the answer sounds confident and complete. The people who are affected can’t see what is missing, and nobody keeps a record of where it happens.\n\nMy goal: to make the absence visible. I want a person to see, in the moment they read an AI answer, what it leaves out, and I want the gaps to be documented in one place, so the pattern becomes clear and can’t be dismissed as a one-off mistake.',media:'unfiled-hero.webp', mediaFirst:true},
+   heroImg:'unfiled-home.webp', heroCaption:'The Solution', heroText:'I designed two connected parts: an archive that documents the gaps, and an extension that surfaces them while you use the AI. The extension doesn’t rewrite the AI’s answer. It places the correction beside it, so you can compare what was said with what was left out. Seeing the original and the correction side by side is the point.',
+   bigImg:['unfiled-map.webp','unfiled-topics.webp','unfiled-folder.webp','unfiled-unfiled-extension.jpg'],
+   bigImgSubCaptions:['The map - kinds of gap','Inside the topics','A topic folder - Women inventors','The extension - Default, a fictional AI'],
+   bigImgCaption:'Inside the archive',
+   textAfter:{title:'How it works', points:[['The archive','The archive is organized by topic, from medicine and law to history, work and technology. Each topic holds the real AI answers I collected, the missing piece, and sources that back it up: articles, reports and original documents. Topics are grouped into kinds of gap, such as absence, historical erasure, male default, stereotype filling, dismissal, different answers and compounded gaps, where gender meets race, age or disability. You can open a topic like a folder and read it, or zoom out into one map where related topics sit close together and are connected across categories.'],['The tool','The tool is a browser extension that works beside a regular AI chat. When you ask a question the archive already covers, it flags the gap in the answer and shows what is missing and where it comes from, with a link to the topic in the archive. When the question isn’t covered, you can add it to the archive. The extension turns the archive from a place you visit into something that works at the moment the gap appears.']]},
+   },
+   lead:'Unfiled is a speculative interface that makes the gender gaps in AI answers visible, and fixable. When you ask an AI a question, the answer often reads as complete, but it quietly leaves women out: a heart attack described by male symptoms, a crash test dummy that is always a man, a history of invention with no inventors who are women. Unfiled does two things. It is an archive that collects these gaps topic by topic, with the real answers ChatGPT, Gemini and Meta AI gave and the sources that fill what they left out. And a tool that brings the archive back into the moment of asking, as an extension that sits next to the AI\u2019s answer and shows what it missed, without overwriting the answer itself. The result is an interface where the gap stops being a silence and becomes something you can see, read and trace to its source.', body:[]},
 ];
 // add hidden:true to a project to take it off the site
 const ALLWORKS = ALLWORKS_ALL.filter(p => !p.hidden);
@@ -1988,7 +2008,7 @@ let hatPreviewMounted = false;
 ALLWORKS.forEach((p,i)=>{
   const row = document.createElement('div');
   row.className = 'work-row';
-  row.innerHTML = `<span class="work-cat">${p.cat}</span><span class="work-title">${p.title}</span>`;
+  row.innerHTML = `<span class="work-cat">${p.cat}</span><span class="work-title">${p.title}</span>` + (p.comingSoon ? `<span class="work-soon">coming soon</span>` : '');
   row.addEventListener('click', ()=>openProject(i, ALLWORKS));
   // keyboard access: rows are focusable and open with Enter / Space
   row.tabIndex = 0;
