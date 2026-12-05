@@ -169,6 +169,7 @@
     background:var(--bg);
     position:relative;color:var(--ink);overflow:hidden}
   .wid-inner{position:relative;max-width:var(--maxw);margin:0 auto;padding:6rem 1.5vw 7rem}
+  .wid-title{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--ink);font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.05;margin-bottom:2.4rem}
   .wid-kicker{font-family:var(--body);font-size:1rem;color:var(--ink);display:block;margin-bottom:2.2rem}
   .wid-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
   .wid-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;
@@ -180,6 +181,8 @@
     box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 14px 40px rgba(29,74,54,.18);
     transition:transform .5s var(--ease)}
   .wid-card:hover{transform:translateY(-8px)}
+  .wid-card{cursor:pointer;justify-content:flex-start;min-height:0}
+  .wid-card .wid-stack{margin:2.2rem 0 .8rem}
   .wid-num{font-family:var(--body);font-size:.8rem;letter-spacing:.08em;opacity:.7}
   .wid-name{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,3.6vw,3.3rem);line-height:1;
     letter-spacing:-.02em;margin-top:.6rem;display:block}
@@ -197,7 +200,7 @@
     border:1px solid currentColor;border-radius:999px;padding:.3rem .8rem;transition:background .25s,color .25s}
   .wid-pills a:hover{background:#1D4A36;color:#F1F1EF}
   @media(max-width:1000px){.wid-grid{grid-template-columns:1fr 1fr}}
-  @media(max-width:600px){.wid-grid{grid-template-columns:1fr}.wid-card{min-height:26rem}.wid-inner{padding:4rem 1.2rem}}
+  @media(max-width:600px){.wid-grid{grid-template-columns:1fr}.wid-card{min-height:0}.wid-inner{padding:4rem 1.2rem}}
   /* ABOUT - peeks up slightly into the first screen so it's clear there's more to scroll to */
   #about{--bg:#F2C6DA;--ink:#1D4A36;--ink-soft:#F1F1EF;--ink-faint:#F1F1EF;--line:rgba(30,74,54,.3);
     background:var(--bg);position:relative;margin-top:-4rem;padding-bottom:6rem}
@@ -335,6 +338,11 @@
   /* same upright / italic serif play as the hero title, here in green + pink */
   .pg-title{font-family:var(--serif);font-style:normal;font-weight:400;color:#1D4A36;letter-spacing:0;line-height:1;
     font-size:clamp(3.6rem,10vw,8.4rem);margin-bottom:1.6rem}
+  /* the letters keep rising and falling in a slow wave, like the hover effect running on its own
+     (uses the separate translate/scale properties, so the mouse hover still adds on top) */
+  .pg-title .letter{animation:pgWave 3.2s var(--ease) infinite;animation-delay:calc(var(--i,0) * .09s)}
+  @keyframes pgWave{0%,40%,100%{translate:0 0;scale:1}18%{translate:0 -10px;scale:1.18}}
+  @media(prefers-reduced-motion:reduce){.pg-title .letter{animation:none}}
   .pg-title em,.pgp-title em{font-style:italic;font-weight:400}
   .pg-title em{color:#F2C6DA}
   .pg-dot{color:#1D4A36}
@@ -977,7 +985,7 @@
           </div>
           <div>
             <div class="about-title magnetic-title">About</div>
-            <a class="about-resume" href="Aviv_Cohen_Resume.pdf?v=5" target="_blank" rel="noopener">See my Resume &rarr;</a>
+            <a class="about-resume" href="Aviv_Cohen_Resume.pdf?v=6" target="_blank" rel="noopener">See my Resume &rarr;</a>
             <p class="about-text">I&rsquo;m Aviv, a UI/UX product designer and fourth-year Visual Communication student at Bezalel Academy. With a lifelong foundation in art and illustration, I channel a strong sense of visual language into digital products&mdash;turning complex ideas into experiences that are clear, precise, and a pleasure to use.</p>
             <p class="about-text">Code is part of my process: I build interactive prototypes with Claude Code to test ideas as people actually use them. Alongside product design, I also work in branding and illustration.</p>
           </div>
@@ -986,6 +994,14 @@
 
       <div class="works-strip-wrap">
         <div class="works-strip-track" id="worksStripTrack"></div>
+      </div>
+    </section>
+
+    <!-- WHAT I DO -->
+    <section class="section" id="whatido">
+      <div class="wid-inner">
+        <div class="wid-title magnetic-title">My Favorites</div>
+        <div id="widList"></div>
       </div>
     </section>
 
@@ -1001,12 +1017,6 @@
     <div class="work-preview work-preview-hat" id="workPreviewHat" aria-hidden="true"></div>
     <div class="work-preview work-preview-mac" id="workPreviewMac" aria-hidden="true"><video muted loop playsinline preload="none"></video><video muted loop playsinline preload="none"></video></div>
 
-    <!-- WHAT I DO -->
-    <section class="section" id="whatido">
-      <div class="wid-inner">
-        <div id="widList"></div>
-      </div>
-    </section>
 
     <!-- PLAYGROUND (teaser in the scroll; the button opens the separate page) -->
     <section class="section" id="playground">
@@ -1128,12 +1138,12 @@
     <button class="rl-close" id="rlClose" aria-label="Close">&times;</button>
     <div class="rl-scroll" id="rlScroll">
       <div class="rl-page">
-        <img src="resume-page.png?v=5" alt="Aviv Cohen - Resume">
+        <img src="resume-page.png?v=6" alt="Aviv Cohen - Resume">
         <!-- the page is an image, so the "My Portfolio" link is a transparent hotspot placed over it -->
         <a class="rl-link" href="https://avivcohendesign.github.io/" target="_blank" rel="noopener" aria-label="My Portfolio"></a>
       </div>
     </div>
-    <a class="rl-download" href="Aviv_Cohen_Resume.pdf?v=5" download="Aviv_Cohen_Resume.pdf">Download PDF</a>
+    <a class="rl-download" href="Aviv_Cohen_Resume.pdf?v=6" download="Aviv_Cohen_Resume.pdf">Download PDF</a>
   </div>
 
   <div class="pitch-lightbox" id="pitchLightbox">
@@ -1872,12 +1882,12 @@ document.addEventListener('keydown',(e)=>{
 /* ---------- MY WORKS PAGE (separate page, grid of 10) ---------- */
 const ALLWORKS_ALL = [
   {title:'Unfiled', wideLeft:true, siteLinks:[['#','View the archive'],['#','View the tool']], cat:'Speculative Interface \u2219 UI/UX', year:'', client:'', role:'', tools:'', c1:'#E8B4CB', c2:'#2B2A29', ang:140, midFirst:true,
-   midText:{title:'The Problem', text:'AI answers are built from data in which women are underrepresented, so the default they produce is often male. These gaps are hard to notice because the answer sounds confident and complete. The people who are affected can’t see what is missing, and nobody keeps a record of where it happens.\n\nOur goal: to make the absence visible. We want a person to see, in the moment they read an AI answer, what it leaves out, and we want the gaps to be documented in one place, so the pattern becomes clear and can’t be dismissed as a one-off mistake.',media:'unfiled-hero.webp', mediaFirst:true},
-   img:'unfiled-index.webp', heroImg:'unfiled-home.webp', heroCaption:'The Solution', heroText:'We designed two connected parts: an archive that documents the gaps, and an extension that surfaces them while you use the AI. The extension doesn’t rewrite the AI’s answer. It places the correction beside it, so you can compare what was said with what was left out. Seeing the original and the correction side by side is the point.',
+   midText:{title:'The Problem', text:'AI answers are built from data in which women are underrepresented, so the default they produce is often male. These gaps are hard to notice because the answer sounds confident and complete. The people who are affected can’t see what is missing, and nobody keeps a record of where it happens.\n\nMy goal: to make the absence visible. I want a person to see, in the moment they read an AI answer, what it leaves out, and I want the gaps to be documented in one place, so the pattern becomes clear and can’t be dismissed as a one-off mistake.',media:'unfiled-hero.webp', mediaFirst:true},
+   img:'unfiled-index.webp', heroImg:'unfiled-home.webp', heroCaption:'The Solution', heroText:'I designed two connected parts: an archive that documents the gaps, and an extension that surfaces them while you use the AI. The extension doesn’t rewrite the AI’s answer. It places the correction beside it, so you can compare what was said with what was left out. Seeing the original and the correction side by side is the point.',
    bigImg:['unfiled-map.webp','unfiled-topics.webp','unfiled-folder.webp','unfiled-unfiled-extension.jpg'],
    bigImgSubCaptions:['The map - kinds of gap','Inside the topics','A topic folder - Women inventors','The extension - Default, a fictional AI'],
    bigImgCaption:'Inside the archive',
-   textAfter:{title:'How it works', points:[['The archive','The archive is organized by topic, from medicine and law to history, work and technology. Each topic holds the real AI answers we collected, the missing piece, and sources that back it up: articles, reports and original documents. Topics are grouped into kinds of gap, such as absence, historical erasure, male default, stereotype filling, dismissal, different answers and compounded gaps, where gender meets race, age or disability. You can open a topic like a folder and read it, or zoom out into one map where related topics sit close together and are connected across categories.'],['The tool','The tool is a browser extension that works beside a regular AI chat. When you ask a question the archive already covers, it flags the gap in the answer and shows what is missing and where it comes from, with a link to the topic in the archive. When the question isn’t covered, you can add it to the archive. The extension turns the archive from a place you visit into something that works at the moment the gap appears.']]},
+   textAfter:{title:'How it works', points:[['The archive','The archive is organized by topic, from medicine and law to history, work and technology. Each topic holds the real AI answers I collected, the missing piece, and sources that back it up: articles, reports and original documents. Topics are grouped into kinds of gap, such as absence, historical erasure, male default, stereotype filling, dismissal, different answers and compounded gaps, where gender meets race, age or disability. You can open a topic like a folder and read it, or zoom out into one map where related topics sit close together and are connected across categories.'],['The tool','The tool is a browser extension that works beside a regular AI chat. When you ask a question the archive already covers, it flags the gap in the answer and shows what is missing and where it comes from, with a link to the topic in the archive. When the question isn’t covered, you can add it to the archive. The extension turns the archive from a place you visit into something that works at the moment the gap appears.']]},
    lead:'Unfiled is a speculative interface that makes the gender gaps in AI answers visible, and fixable. When you ask an AI a question, the answer often reads as complete, but it quietly leaves women out: a heart attack described by male symptoms, a crash test dummy that is always a man, a history of invention with no inventors who are women. Unfiled does two things. It is an archive that collects these gaps topic by topic, with the real answers ChatGPT, Gemini and Meta AI gave and the sources that fill what they left out. And a tool that brings the archive back into the moment of asking, as an extension that sits next to the AI\u2019s answer and shows what it missed, without overwriting the answer itself. The result is an interface where the gap stops being a silence and becomes something you can see, read and trace to its source.', body:[]},
   {title:'Kodo', bottomImg:'kodo-kodo-console.jpg', workPreviewVideo:['kodo-phone-flow.mp4?v=2'], cat:'Visual Identity \u2219 UI/UX', year:'2026', client:'KODO', role:'Brand Identity, Packaging', tools:'Figma, Illustrator', c1:'#afd3e4', c2:'#6297d8', c3:'#f09035', c4:'#e4542d', c5:'#4da34e', c6:'#ee7cb1', c7:'#f0ebe0', ang:130, midFirst:true,
    midText:{title:'The Challenge', text:'Kids spend hours on screens every day - in 2021, tweens averaged about 5.5 hours and teens about 8.5 hours of entertainment screen use a day - yet almost all of that time is spent consuming, and only a small share goes to creating anything (Common Sense Media). Screens keep turning kids into users instead of makers, and keep them apart instead of together.', media:'kodo-kodo-hero-video.mp4', mediaFirst:true},
@@ -1899,7 +1909,7 @@ const ALLWORKS_ALL = [
    featureMain:'maskit-code-brandbook.mp4', featureMainCompact:true, featureExtra:'maskit-code-Screenshot-2026-10-25-at-17.50.15.png',
    featureSide:['maskit-code-maskit-brandbook-1.webp','maskit-code-maskit-brandbook-2.webp','maskit-code-maskit-brandbook-3.webp'],
    featureCaption:'Visual Language',
-   featureText:'The visual language of maskit.code was born from a feeling of \u201Ccyber-couture\u201D: a historic brand that gave up physical production and now sells garments as ciphers. The palette is restrained on purpose: charcoal black, bone white and warm stone grays. With no loud color in the interface, the typography and the imagery carry the brand, and the only color that enters comes from the garments and the archive themselves. The typography relies on technical monospace fonts and data matrices that present each garment as a textual specification, as if woven from code. Against this coldness, and not in place of it, I used blurred, expressive images of garments alongside historical black-and-white archive material, which bring craft and handwork back into the picture. I kept Maskit\u2019s original 1954 logo as a \u201Cheritage stamp,\u201D the mark through which the digital world still recognizes the brand.',
+   featureText:'The visual language of maskit.code was born from a feeling of \u201Ccyber-couture\u201D: a historic brand that gave up physical production and now sells garments as ciphers. The palette is restrained on purpose: charcoal black, bone white and warm stone grays. With no loud color in the interface, the typography and the imagery carry the brand, and the only color that enters comes from the garments and the archive themselves. The typography relies on technical monospace fonts and data matrices that present each garment as a textual specification, as if woven from code. Against this coldness, and not in place of it, we used blurred, expressive images of garments alongside historical black-and-white archive material, which bring craft and handwork back into the picture. We kept Maskit\u2019s original 1954 logo as a \u201Cheritage stamp,\u201D the mark through which the digital world still recognizes the brand.',
    img1:'maskit-code-detail.mp4', img1Compact:true,
    lead:'The project presents a speculative future scenario in which tangibility has completely vanished, and the world exists exclusively within a digital realm.',
    body:['Within the void of the virtual world, the “New Maskit” yearns for and echoes materiality. It seeks a way back to the physical world, doing so by integrating visual and conceptual elements from the realms of print, craft, and manual making, acting as a bridge that connects the digital with the human.']},
@@ -1931,6 +1941,7 @@ const ALLWORKS_ALL = [
        ['AI-Generated Iconography','We leveraged AI generation tools to craft custom icons, creating a distinct, highly detailed, and cohesive visual language across the interface.']],
      images:[['sensitive-weather-sw-icons.webp',0.5065],['sensitive-weather-sw-graphs.webp',2.2154]]},
    strip:['sensitive-weather-sw-icon-01.webp','sensitive-weather-sw-icon-02.webp','sensitive-weather-sw-icon-03.webp','sensitive-weather-sw-icon-04.webp','sensitive-weather-sw-icon-05.webp','sensitive-weather-sw-icon-06.webp','sensitive-weather-sw-icon-07.webp','sensitive-weather-sw-icon-08.webp','sensitive-weather-sw-icon-09.webp','sensitive-weather-sw-icon-10.webp','sensitive-weather-sw-icon-11.webp','sensitive-weather-sw-icon-12.webp'], stripCaption:'',
+   endText:{title:'Typography', text:'In order to deliver health-critical data without causing anxiety, we chose a highly legible, modern sans-serif font. A strict typographic hierarchy, built on distinct weights, guides the user\u2019s eye, making complex forecasts and urgent alerts easy to read at a glance.', media:'sensitive-weather-type-specimen.webp'},
    rowCaption:'The Solution',
    rowText:'A weather app designed specifically for users with respiratory sensitivities. Instead of generic forecasts, the app provides personalized alerts based on the user\u2019s specific triggers. It translates raw data (like Air Quality Index or pollen count) into actionable daily advice, helping users manage their environment and well-being effectively.',
    img1:'sensitive-weather-sw-screen-1.webp?v=2', img2:'sensitive-weather-sw-screen-2.webp?v=2', img3:'sensitive-weather-sw-screen-3.webp?v=2', imgRow:true,
@@ -2213,6 +2224,7 @@ updateScrollProgress();
   }
 
   document.querySelectorAll('.magnetic-title').forEach(splitLetters);
+  document.querySelectorAll('.pg-title .letter').forEach((l,i)=>l.style.setProperty('--i', i));   // stagger for the Playground wave
 
   const RADIUS = 90;
   const MAX_LIFT = 10;
@@ -2338,21 +2350,24 @@ updateScrollProgress();
   if(!list) return;
   list.className = 'wid-grid';
   const AREAS = [
-    ['UI / UX',      [['milon-hai-card-media.webp','Milon Hai','shot3'], ['milon-hai-card-home.webp','Milon Hai','shot3'], ['milon-hai-card-stickers.webp','Milon Hai','shot3']]],
     ['Interactive',  [['prism-wid-canvas.jpg','Prism'], ['prism-flow-poster.jpg','Prism']]],
+    ['Visual Identity', [['kodo-card-1.webp','Kodo'], ['kodo-card-2.webp','Kodo']]],
     ['Branding',     [['maskit-code-wid-cotton.jpg','Maskit.code'], ['maskit-code-wid-brandbook.jpg','Maskit.code']]],
-    ['Illustration', [['digital-nomads-card-2.webp','Digital Nomads','shot'], ['digital-nomads-card-1.webp','Digital Nomads','shot']]]
+    ['UI / UX',      [['milon-hai-card-media.webp','Milon Hai','shot3'], ['milon-hai-card-home.webp','Milon Hai','shot3'], ['milon-hai-card-stickers.webp','Milon Hai','shot3']]]
   ];
   const fan = [ {r:'-6deg', r2:'-10deg', x:'-22%', y:'-6px'}, {r:'6deg', r2:'9deg', x:'22%', y:'8px'} ];
   AREAS.forEach(([name, items], i)=>{
     const card = document.createElement('div');
     card.className = 'wid-card';
 
-    card.innerHTML = `<div><span class="wid-num">0${i+1}</span><span class="wid-name">${name}</span></div>
-      <div class="wid-stack"></div><div class="wid-pills"></div>`;
-    const stack = card.querySelector('.wid-stack'), pills = card.querySelector('.wid-pills');
-    const seen = new Set();
+    card.innerHTML = `<div><span class="wid-num">0${i+1}</span><span class="wid-name">${items[0][1]}</span></div>
+      <div class="wid-stack"></div>`;
+    const stack = card.querySelector('.wid-stack');
     const open = title=>{ const pr = ALLWORKS.find(x=>x.title===title); if(pr) openProject(ALLWORKS.indexOf(pr), ALLWORKS); };
+    // the whole card opens its project
+    card.tabIndex = 0; card.setAttribute('role','link');
+    card.addEventListener('click', ()=>open(items[0][1]));
+    card.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); open(items[0][1]); } });
     items.forEach(([src, title, kind], k)=>{
       const f = kind === 'plain' ? {r:'0deg', r2:'-2deg', x:'0%', y:'0px'} : kind === 'shot3' ? [{r:'-7deg', r2:'-12deg', x:'-42%', y:'4px'}, {r:'0deg', r2:'-1deg', x:'0%', y:'-6px'}, {r:'7deg', r2:'12deg', x:'42%', y:'4px'}][k] : kind === 'shot' ? [{r:'-5deg', r2:'-9deg', x:'-30%', y:'0px'}, {r:'5deg', r2:'8deg', x:'30%', y:'-10px'}][k] : items.length === 1 ? {r:'-3deg', r2:'-6deg', x:'0%', y:'0px'} : fan[k];
       const im = document.createElement('img');
@@ -2363,16 +2378,7 @@ updateScrollProgress();
       if(kind === 'plain') im.classList.add('plain');
       if(kind === 'shot') im.classList.add('shot');
       if(kind === 'shot3') im.classList.add('shot3');
-      im.addEventListener('click', ()=>open(title));
       stack.appendChild(im);
-      if(!seen.has(title)){
-        seen.add(title);
-        const a = document.createElement('a');
-        a.textContent = title; a.tabIndex = 0;
-        a.addEventListener('click', ()=>open(title));
-        a.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); a.click(); } });
-        pills.appendChild(a);
-      }
     });
     list.appendChild(card);
   });
@@ -2479,7 +2485,7 @@ updateScrollProgress();
     ['.hat3d-stage', 'Drag'],
     ['.pjack.out', 'Drag'],
     ['.work-row', 'View'],
-    ['.wid-card img, .wid-pills a', 'Open'],
+    ['.wid-card', 'Open'],
     ['.about-resume', 'Open'],
     ['.site-link', 'Visit']
   ];
